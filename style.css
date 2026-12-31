@@ -133,17 +133,9 @@ body:not(.playing) #eq.equalizer i{transform:scaleY(.10)!important;animation-pla
 
 
 
-/* Restore the original handwritten intro drawing from the supplied older project */
-#intro{z-index:1000}
+/* Preserve the real handwritten stroke animation while hiding the full path before it starts */
 #intro tspan{
-  stroke-dasharray:900;
-  stroke-dashoffset:900;
+  stroke-dasharray:10000;
+  stroke-dashoffset:10000;
   animation:draw 1.3s linear forwards;
-}
-
-
-/* Hide the complete S stroke until its own drawing delay begins */
-#intro tspan{
-  stroke-dasharray:10000!important;
-  stroke-dashoffset:10000!important;
 }
