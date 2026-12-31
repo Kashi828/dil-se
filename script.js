@@ -38,15 +38,12 @@ if('mediaSession'in navigator){const ms=navigator.mediaSession;a.addEventListene
 let startX=null,swiped=false;const stage=$('stage');stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;startX=e.clientX;swiped=false;held=true});addEventListener('pointerup',e=>{if(startX===null)return;const dx=e.clientX-startX,n=photos.length;startX=null;held=false;if(Math.abs(dx)>50&&n){swiped=true;if(dx>0)p=(p-2+n*2)%n;slide()}});addEventListener('pointercancel',()=>{startX=null;held=false});stage.addEventListener('click',e=>{if(swiped){e.stopImmediatePropagation();swiped=false}},true);
 
 
-/* Opening logo animation: tap anywhere or press Enter to skip */
-const intro=$('intro');
-let introDismissed=false;
-function closeIntro(){
-  if(introDismissed||!intro)return;
-  introDismissed=true;
-  intro.classList.add('gone');
-  setTimeout(()=>intro.remove(),900);
-}
-intro.addEventListener('click',closeIntro);
-intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();closeIntro()}});
-const introTimer=setTimeout(closeIntro,5600);
+
+/* Original Dil Se intro animation */
+const intro=document.createElement('div');
+intro.id='intro';
+intro.innerHTML='<div class="box"><div class="big" aria-hidden="true">♥</div><svg class="word love" viewBox="0 0 600 240" role="img" aria-label="Dil Se"><text x="300" y="165" text-anchor="middle" xml:space="preserve"><tspan style="animation-delay:0.3s">D</tspan><tspan style="animation-delay:0.9s">i</tspan><tspan style="animation-delay:1.3s">l</tspan><tspan style="animation-delay:1.3s"> </tspan><tspan style="animation-delay:1.9s">S</tspan><tspan style="animation-delay:2.5s">e</tspan></text></svg></div>';
+document.body.append(intro);
+const closeIntro=()=>{intro.classList.add('gone');setTimeout(()=>intro.remove(),900)};
+intro.onclick=closeIntro;
+setTimeout(closeIntro,6200);
