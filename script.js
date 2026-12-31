@@ -3,7 +3,7 @@ const REPO='Kashi828/dil-se';
 const NOTE='Every song here reminds me of you.';
 
 const $=id=>document.getElementById(id),a=$('a'),layers=$('stage').querySelectorAll('img');
-let photos=[],songs=[],cur=0,p=0,k=0;
+let photos=[],songs=[],cur=0,p=0,k=0,shuffle=false,repeat=false;
 $('note').textContent=NOTE;
 
 async function folder(name,types){
@@ -40,7 +40,17 @@ function list(){
     b.append(n,m,t);b.onclick=()=>load(i,true);li.append(b);return li;
   }));
 }
-function step(d){load(shuffle&&songs.length>1?cur+1+Math.floor(Math.random()*(songs.length-1)):cur+d,true)}
+function step(d){
+  if(!songs.length)return;
+  // Previous always returns to the preceding track; shuffle randomizes Next only.
+  if(d>0&&shuffle&&songs.length>1){
+    let next=cur;
+    while(next===cur)next=Math.floor(Math.random()*songs.length);
+    load(next,true);
+    return;
+  }
+  load(cur+d,true);
+}
 function load(i,go){
   if(!songs.length)return;
   cur=(i+songs.length)%songs.length;a.src=songs[cur].url;$('now').textContent=songs[cur].name;list();
