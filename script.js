@@ -10,7 +10,7 @@ async function folder(name,types){
   try{
     const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${name}`);
     if(!r.ok)return [];
-    return (await r.json()).filter(f=>types.test(f.name)).map(f=>({name:f.name.replace(/\.[^.]+$/,''),url:name+'/'+encodeURIComponent(f.name)}));
+    return (await r.json()).filter(f=>types.test(f.name)).map(f=>({name:f.name.replace(/\.[^.]+$/,'').replace(/\(\d+k?\)/gi,'').replace(/_+/g,' ').replace(/\s+/g,' ').trim(),url:name+'/'+encodeURIComponent(f.name)}));
   }catch(e){return []}
 }
 function slide(){
@@ -90,3 +90,15 @@ full.onclick=e=>{
 };
 document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?'Exit full screen':'Full screen');
 $('stage').addEventListener('click',()=>{if(document.fullscreenElement)$('play').click()});
+
+// Record player and equalizer beside the photo
+const side=document.querySelector('#top>header>div:last-child');
+const vinyl=document.createElement('div'),label=document.createElement('div'),eq=document.createElement('div'),title=document.createElement('p');
+vinyl.id='vinyl';label.id='label';eq.id='eq';title.className='text-lg mb-4 truncate';
+vinyl.append(label);
+for(let i=0;i<28;i++){const bar=document.createElement('i');bar.style.animationDelay=-Math.random()+'s';bar.style.animationDuration=.5+Math.random()*.7+'s';eq.append(bar)}
+side.prepend(vinyl,eq,title);
+new MutationObserver(()=>{title.textContent=$('now').textContent}).observe($('now'),{childList:true});
+title.textContent=$('now').textContent;
+a.addEventListener('play',()=>{document.body.classList.add('playing');label.style.backgroundImage=$('disc').style.backgroundImage});
+a.addEventListener('pause',()=>document.body.classList.remove('playing'));
