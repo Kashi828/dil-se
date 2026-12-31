@@ -7,3 +7,9 @@ body{font-family:Poppins,sans-serif;background:radial-gradient(at 15% 10%,#7a1f4
 @keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
 .spin{animation:s 8s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.heart{display:none}.spin{animation:none}}
+
+/* Full-size slideshow */
+#hint[hidden]{display:none!important}
+#top>header{flex-direction:column!important;align-items:stretch!important}
+#stage{max-width:none!important;width:100%;aspect-ratio:auto!important;height:85vh}
+#stage img{object-fit:contain!important}

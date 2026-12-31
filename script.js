@@ -17,7 +17,7 @@ function slide(){
   if(!photos.length)return;
   $('hint').hidden=true;k^=1;
   layers[k].src=photos[p++%photos.length].url;
-  layers[k].style.cssText='opacity:1;transform:scale(1.08)';
+  layers[k].style.cssText='opacity:1';
   layers[k^1].style.cssText='opacity:0';
 }
 let shuffle=false,repeat=false;
