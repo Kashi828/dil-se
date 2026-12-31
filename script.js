@@ -94,3 +94,27 @@ document.body.append(intro);
 const closeIntro=()=>{intro.classList.add('gone');setTimeout(()=>intro.remove(),900)};
 intro.onclick=closeIntro;
 setTimeout(closeIntro,6200);
+
+
+/* Keep sidebar navigation highlight in sync with the section being viewed */
+const sidebarLinks=[...document.querySelectorAll('.sidebar .nav-link')];
+const navTargets=sidebarLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+function setActiveNav(targetId){
+  sidebarLinks.forEach(link=>{
+    const active=link.getAttribute('href')==='#'+targetId;
+    link.classList.toggle('active',active);
+    if(active)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+}
+sidebarLinks.forEach(link=>link.addEventListener('click',()=>{
+  const id=link.getAttribute('href').slice(1);
+  setActiveNav(id);
+}));
+if('IntersectionObserver'in window){
+  const navObserver=new IntersectionObserver(entries=>{
+    const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+    if(visible.length)setActiveNav(visible[0].target.id);
+  },{rootMargin:'-22% 0px -58% 0px',threshold:[0,.15,.35,.6]});
+  navTargets.forEach(section=>navObserver.observe(section));
+}
