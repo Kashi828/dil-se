@@ -86,3 +86,13 @@ body:not(.playing) #eq.equalizer i{transform:scaleY(.10)!important;animation-pla
   .stage{aspect-ratio:4/5;height:auto!important;min-height:0!important}
   #eq.equalizer{height:66px;margin:13px auto 10px}
 }
+
+/* Portrait-first memory showcase refinement */
+.hero{grid-template-columns:minmax(0,1fr) minmax(340px,.86fr);align-items:start}
+.stage{aspect-ratio:3/4!important;max-height:790px!important;max-width:100%;width:100%;height:auto!important}
+.stage .slide-image{object-fit:cover;object-position:center 42%}
+#eq.equalizer{position:relative}
+@media(max-width:850px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .stage{aspect-ratio:3/4!important;max-height:760px!important;width:100%}
+}
