@@ -144,3 +144,31 @@ body:not(.playing) #eq.equalizer i{transform:scaleY(.10)!important;animation-pla
 /* Make the music player panel match the full portrait photo height */
 .hero{align-items:stretch!important}
 .hero-info{align-self:stretch;height:100%;min-height:100%;}
+
+
+/* Memories preview: use the available row width instead of leaving a large empty area */
+.memory-wall{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:14px;
+  overflow:visible;
+  padding:3px 2px 12px;
+  scroll-snap-type:none;
+}
+.memory-wall img{
+  display:block;
+  width:100%;
+  height:clamp(170px,18vw,230px);
+  max-width:none;
+  min-width:0;
+  object-fit:cover;
+  border-radius:17px;
+}
+@media(max-width:850px){
+  .memory-wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .memory-wall img{height:clamp(160px,24vw,210px)}
+}
+@media(max-width:480px){
+  .memory-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .memory-wall img{height:clamp(150px,48vw,210px)}
+}
