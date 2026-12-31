@@ -172,3 +172,31 @@ body:not(.playing) #eq.equalizer i{transform:scaleY(.10)!important;animation-pla
   .memory-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .memory-wall img{height:clamp(150px,48vw,210px)}
 }
+
+
+/* Taller portrait memory cards: preserve the full photo detail without overlap */
+.memory-wall{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:16px;
+  overflow:visible;
+  align-items:start;
+  padding:3px 2px 14px;
+}
+.memory-wall img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:3/4;
+  max-width:none;
+  min-width:0;
+  object-fit:cover;
+  object-position:center;
+  border-radius:17px;
+}
+@media(max-width:850px){
+  .memory-wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+}
+@media(max-width:480px){
+  .memory-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+}
