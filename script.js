@@ -3,7 +3,7 @@ const REPO='Kashi828/dil-se';
 const NOTE='Every song here reminds me of you.';
 
 const $=id=>document.getElementById(id),a=$('a'),layers=$('stage').querySelectorAll('img');
-let photos=[],songs=[],cur=0,p=0,k=0,repeat=false;
+let photos=[],songs=[],cur=0,p=0,k=0,shuffle=false,repeat=false;
 $('note').textContent=NOTE;
 
 async function folder(name,types){
@@ -42,6 +42,12 @@ function list(){
 }
 function step(d){
   if(!songs.length)return;
+  if(d>0&&shuffle&&songs.length>1){
+    let next=cur;
+    while(next===cur)next=Math.floor(Math.random()*songs.length);
+    load(next,true);
+    return;
+  }
   load(cur+d,true);
 }
 function load(i,go){
@@ -65,6 +71,13 @@ a.addEventListener('timeupdate',()=>{$('t').textContent=time(a.currentTime);$('d
 $('vol').oninput=e=>a.volume=e.target.value;
 $('q').oninput=list;
 $('all').onclick=()=>songs.length?load(0,true):$('now').textContent='Add a song first';
+$('shuf').onclick=()=>{
+  shuffle=!shuffle;
+  $('shuf').classList.toggle('on',shuffle);
+  $('shuf').setAttribute('aria-pressed',String(shuffle));
+  $('shuf').setAttribute('aria-label',shuffle?'Shuffle on':'Shuffle off');
+  $('shuf').title=shuffle?'Shuffle on':'Shuffle off';
+};
 $('rep').onclick=()=>{
   repeat=!repeat;
   $('rep').classList.toggle('on',repeat);
