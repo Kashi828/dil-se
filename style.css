@@ -44,3 +44,26 @@ body.playing #vinyl,body.playing #eq i{animation-play-state:running}
 @keyframes pop{from{transform:scale(.2)}to{opacity:.55;transform:scale(1)}}
 @keyframes beat{50%{transform:scale(1.1)}}
 @media(prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+
+/* Phones */
+#stage.pseudo{position:fixed!important;inset:0;z-index:40;height:100vh!important;height:100dvh!important;min-height:0;border-radius:0;background:#000}
+@media(max-width:767px){
+  body{padding-bottom:12rem}
+  nav{position:sticky;top:0;z-index:20;padding:10px 12px!important;gap:12px!important;font-size:13px;background:rgba(36,7,25,.85)}
+  nav b{font-size:28px!important}
+  #top{padding:12px}
+  #stage{height:68vh;height:68dvh;min-height:320px}
+  #vinyl{width:190px}
+  #eq{height:44px;margin:14px 0;gap:3px}
+  #eq i{width:5px}
+  #top h1{font-size:28px}
+  #list button{min-height:56px}
+  #q{width:100%}
+  footer{padding:8px 10px!important;bottom:max(6px,env(safe-area-inset-bottom))!important}
+  footer>div:last-child{gap:6px!important}
+  #now{width:auto!important;flex:1;min-width:0;font-size:13px}
+  #disc{width:36px!important;height:36px!important}
+  #play,#rep{padding:8px 14px!important}
+  #prev,#next{padding:8px!important}
+  #intro text{font-size:180px}
+}

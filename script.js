@@ -86,10 +86,10 @@ full.onclick=e=>{
   e.stopPropagation();
   if(document.fullscreenElement)document.exitFullscreen();
   else if($('stage').requestFullscreen)$('stage').requestFullscreen();
-  else full.textContent='Not supported on this device';
+  else full.textContent=$('stage').classList.toggle('pseudo')?'Exit full screen':'Full screen';
 };
 document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?'Exit full screen':'Full screen');
-$('stage').addEventListener('click',()=>{if(document.fullscreenElement)$('play').click()});
+$('stage').addEventListener('click',()=>{if(document.fullscreenElement||$('stage').classList.contains('pseudo'))$('play').click()});
 
 // Record player and equalizer beside the photo
 const side=document.querySelector('#top>header>div:last-child');
