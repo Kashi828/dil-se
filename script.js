@@ -13,8 +13,9 @@ async function folder(name,types){
     return (await r.json()).filter(f=>types.test(f.name)).map(f=>({name:f.name.replace(/\.[^.]+$/,'').replace(/\(\d+k?\)/gi,'').replace(/_+/g,' ').replace(/\s+/g,' ').trim(),url:name+'/'+encodeURIComponent(f.name)}));
   }catch(e){return []}
 }
+let held=false;
 function slide(){
-  if(!photos.length)return;
+  if(!photos.length||held)return;
   $('hint').hidden=true;k^=1;
   layers[k].src=photos[p++%photos.length].url;
   layers[k].style.cssText='opacity:1';
@@ -76,7 +77,11 @@ folder('photos',/\.(jpe?g|png|webp|gif)$/i).then(f=>{
   photos=f;slide();list();
   $('wall').replaceChildren(...f.map(x=>{const m=new Image();m.src=x.url;m.alt=x.name;m.loading='lazy';m.className='h-64 rounded-3xl snap-start';return m}));
 });
-folder('songs',/\.(mp3|m4a|ogg|wav)$/i).then(f=>{songs=f.concat(songs);load(0)});
+folder('songs',/\.(mp3|m4a|ogg|wav)$/i).then(f=>{songs=f.concat(songs);
+  let last={};try{last=JSON.parse(localStorage.getItem('dilse-last'))||{}}catch(e){}
+  const i=songs.findIndex(x=>x.name===last.name);
+  load(Math.max(i,0));
+  if(i>=0)a.addEventListener('loadedmetadata',()=>{if(a.src.endsWith(songs[i].url))a.currentTime=last.time||0},{once:true})});
 
 // Full screen slideshow: tap the photo to play or pause
 const full=document.createElement('button');
@@ -111,3 +116,38 @@ document.body.append(intro);
 const closeIntro=()=>{intro.classList.add('gone');setTimeout(()=>intro.remove(),900)};
 intro.onclick=closeIntro;
 setTimeout(closeIntro,6200);
+
+// Remember the song and position
+let saved=0;
+function remember(){
+  if(!songs[cur])return;
+  try{localStorage.setItem('dilse-last',JSON.stringify({name:songs[cur].name,time:a.currentTime}))}catch(e){}
+}
+a.addEventListener('timeupdate',()=>{if(Date.now()-saved>3000){saved=Date.now();remember()}});
+a.addEventListener('pause',remember);
+addEventListener('pagehide',remember);
+
+// Lock screen controls
+if('mediaSession' in navigator){
+  const ms=navigator.mediaSession;
+  a.addEventListener('play',()=>{
+    const art=photos.length?[{src:new URL(photos[cur%photos.length].url,location.href).href}]:[];
+    ms.metadata=new MediaMetadata({title:songs[cur].name,artist:'Dil Se',artwork:art});
+  });
+  ms.setActionHandler('play',()=>a.play());
+  ms.setActionHandler('pause',()=>a.pause());
+  ms.setActionHandler('previoustrack',()=>step(-1));
+  ms.setActionHandler('nexttrack',()=>step(1));
+}
+
+// Swipe for next or previous photo, hold to pause
+let startX=null,swiped=false;
+const stage=$('stage');
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;startX=e.clientX;swiped=false;held=true});
+addEventListener('pointerup',e=>{
+  if(startX===null)return;
+  const dx=e.clientX-startX,n=photos.length;startX=null;held=false;
+  if(Math.abs(dx)>50&&n){swiped=true;if(dx>0)p=(p-2+n*2)%n;slide()}
+});
+addEventListener('pointercancel',()=>{startX=null;held=false});
+stage.addEventListener('click',e=>{if(swiped){e.stopImmediatePropagation();swiped=false}},true);

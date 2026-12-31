@@ -67,3 +67,7 @@ body.playing #vinyl,body.playing #eq i{animation-play-state:running}
   #prev,#next{padding:8px!important}
   #intro text{font-size:180px}
 }
+
+/* Swipe and hold on photos */
+#stage{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#stage img{pointer-events:none}
