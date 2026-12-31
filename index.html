@@ -23,7 +23,7 @@
 <p id="note" class="mt-3 text-rose-100/70"></p>
 <div class="mt-5 flex flex-wrap gap-3 justify-center md:justify-start">
 <button id="all" class="on rounded-full px-8 py-3 font-medium">Play all</button>
-<button id="shuf" class="glass rounded-full px-5 py-3">Shuffle</button>
+
 <label class="glass rounded-full px-5 py-3 cursor-pointer">Add from device<input id="file" type="file" accept="audio/*" multiple class="sr-only"></label>
 </div></div>
 </header>
@@ -41,7 +41,7 @@
 <button id="prev" class="px-3 py-2" aria-label="Previous">⏮</button>
 <button id="play" class="on rounded-full px-6 py-2 font-medium">Play</button>
 <button id="next" class="px-3 py-2" aria-label="Next">⏭</button>
-<button id="rep" class="glass rounded-full px-4 py-2">Repeat</button>
+<button id="rep" class="glass rounded-full px-3 py-2 text-xl leading-none" aria-label="Repeat off" aria-pressed="false" title="Repeat off">↻</button>
 <input id="vol" type="range" min="0" max="1" step=".05" value="1" class="hidden md:block w-24 accent-rose-400" aria-label="Volume">
 </div></footer>
 <audio id="a"></audio>
