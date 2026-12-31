@@ -74,7 +74,9 @@ for(const s of ['Saanson Ki Mala Pe','Tum Hi Ho','Raabta','Kesariya','Pehla Nash
 setInterval(()=>{const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.cssText='position:fixed;bottom:-25px;left:'+Math.random()*100+'vw;color:#ff8fb3;pointer-events:none;z-index:1;animation:float-heart 9s linear forwards;font-size:'+(12+Math.random()*20)+'px';document.body.append(h);setTimeout(()=>h.remove(),9500)},1800);
 const heartStyle=document.createElement('style');heartStyle.textContent='@keyframes float-heart{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}';document.head.append(heartStyle);
 setInterval(slide,5000);
-async function loadPhotos(){const hint=$('hint');try{const response=await fetch('/api/photos',{cache:'no-store'});if(!response.ok)throw Error('Photo settings unavailable');const settings=await response.json();if(settings.photosEnabled!==true){photos=[];p=0;turn++;layers.forEach(img=>{img.removeAttribute('src');img.style.opacity='0'});$('wall').replaceChildren();$('disc').style.backgroundImage='';$('label').style.backgroundImage='';hint.textContent='Photos are hidden right now ♥';hint.hidden=false;list();return}photos=await folder('photos',/\.(jpe?g|png|webp|gif)$/i);list();if(!photos.length){hint.textContent='Add pictures to the photos folder ♥';hint.hidden=false}else{hint.hidden=true;slide()}$('wall').replaceChildren(...photos.map(x=>{const m=new Image();m.src=x.url;m.alt=x.name;m.loading='lazy';return m}))}catch(error){console.error(error);photos=[];p=0;turn++;layers.forEach(img=>{img.removeAttribute('src');img.style.opacity='0'});$('wall').replaceChildren();hint.textContent='Photos are temporarily unavailable ♥';hint.hidden=false}}
+function renderMemoryPreview(){const limit=window.innerWidth<=480?2:window.innerWidth<=850?3:5;$('wall').replaceChildren(...photos.slice(0,limit).map(x=>{const m=new Image();m.src=x.url;m.alt=x.name;m.loading='lazy';return m}))}
+addEventListener('resize',renderMemoryPreview);
+async function loadPhotos(){const hint=$('hint');try{const response=await fetch('/api/photos',{cache:'no-store'});if(!response.ok)throw Error('Photo settings unavailable');const settings=await response.json();if(settings.photosEnabled!==true){photos=[];p=0;turn++;layers.forEach(img=>{img.removeAttribute('src');img.style.opacity='0'});$('wall').replaceChildren();$('disc').style.backgroundImage='';$('label').style.backgroundImage='';hint.textContent='Photos are hidden right now ♥';hint.hidden=false;list();return}photos=await folder('photos',/\.(jpe?g|png|webp|gif)$/i);list();if(!photos.length){hint.textContent='Add pictures to the photos folder ♥';hint.hidden=false}else{hint.hidden=true;slide()}renderMemoryPreview()}catch(error){console.error(error);photos=[];p=0;turn++;layers.forEach(img=>{img.removeAttribute('src');img.style.opacity='0'});$('wall').replaceChildren();hint.textContent='Photos are temporarily unavailable ♥';hint.hidden=false}}
 loadPhotos();
 folder('songs',/\.(mp3|m4a|ogg|wav)$/i).then(f=>{songs=f.concat(songs);let last={};try{last=JSON.parse(localStorage.getItem('dilse-last'))||{}}catch(e){}const i=songs.findIndex(x=>x.name===last.name);load(Math.max(i,0));if(i>=0)a.addEventListener('loadedmetadata',()=>{if(a.src.endsWith(songs[i].url))a.currentTime=last.time||0},{once:true})});
 $('full').onclick=e=>{e.stopPropagation();if(document.fullscreenElement)document.exitFullscreen();else if($('stage').requestFullscreen)$('stage').requestFullscreen();else $('stage').classList.toggle('pseudo')};
@@ -86,7 +88,12 @@ let startX=null,swiped=false;const stage=$('stage');stage.addEventListener('poin
 
 
 
-/* Original Dil Se intro animation */
+/* Original Dil Se intro animation: skip only when returning from the gallery */
+let skipIntroOnce=false;
+try{skipIntroOnce=sessionStorage.getItem('dilse-skip-intro-once')==='1';if(skipIntroOnce)sessionStorage.removeItem('dilse-skip-intro-once')}catch(error){}
+document.querySelector('.memory-more')?.addEventListener('click',()=>{try{sessionStorage.setItem('dilse-skip-intro-once','1')}catch(error){}});
+addEventListener('pageshow',event=>{if(event.persisted){try{sessionStorage.removeItem('dilse-skip-intro-once')}catch(error){}}});
+if(!skipIntroOnce){
 const intro=document.createElement('div');
 intro.id='intro';
 intro.innerHTML='<div class="box"><div class="big" aria-hidden="true">♥</div><svg class="word love" viewBox="0 0 600 240" role="img" aria-label="Dil Se"><text x="300" y="165" text-anchor="middle" xml:space="preserve"><tspan style="animation-delay:0.3s">D</tspan><tspan style="animation-delay:0.9s">i</tspan><tspan style="animation-delay:1.3s">l</tspan><tspan style="animation-delay:1.3s"> </tspan><tspan style="animation-delay:1.9s">S</tspan><tspan style="animation-delay:2.5s">e</tspan></text></svg></div>';
@@ -94,6 +101,7 @@ document.body.append(intro);
 const closeIntro=()=>{intro.classList.add('gone');setTimeout(()=>intro.remove(),900)};
 intro.onclick=closeIntro;
 setTimeout(closeIntro,6200);
+}
 
 
 /* Keep sidebar navigation highlight in sync with the section being viewed */
