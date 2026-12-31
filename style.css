@@ -139,3 +139,8 @@ body:not(.playing) #eq.equalizer i{transform:scaleY(.10)!important;animation-pla
   stroke-dashoffset:10000;
   animation:draw 1.5s linear forwards;
 }
+
+
+/* Make the music player panel match the full portrait photo height */
+.hero{align-items:stretch!important}
+.hero-info{align-self:stretch;height:100%;min-height:100%;}
