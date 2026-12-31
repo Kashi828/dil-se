@@ -98,3 +98,8 @@ body:not(.playing) #eq.equalizer i{transform:scaleY(.10)!important;animation-pla
   .hero{grid-template-columns:minmax(0,1fr)}
   .stage{aspect-ratio:3/4!important;max-height:760px!important;width:100%}
 }
+
+/* Keep the Dil Se wordmark on a single line */
+.sidebar .brand{white-space:nowrap;width:max-content;max-width:100%;flex-shrink:0;flex-wrap:nowrap}
+.sidebar .brand-name{white-space:nowrap;display:inline-block;flex-shrink:0}
+.sidebar .brand-heart{flex-shrink:0}
