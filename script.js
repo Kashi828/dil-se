@@ -77,3 +77,16 @@ folder('photos',/\.(jpe?g|png|webp|gif)$/i).then(f=>{
   $('wall').replaceChildren(...f.map(x=>{const m=new Image();m.src=x.url;m.alt=x.name;m.loading='lazy';m.className='h-64 rounded-3xl snap-start';return m}));
 });
 folder('songs',/\.(mp3|m4a|ogg|wav)$/i).then(f=>{songs=f.concat(songs);load(0)});
+
+// Full screen slideshow: tap the photo to play or pause
+const full=document.createElement('button');
+full.id='full';full.className='glass rounded-full px-4 py-2';full.textContent='Full screen';
+$('stage').append(full);
+full.onclick=e=>{
+  e.stopPropagation();
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if($('stage').requestFullscreen)$('stage').requestFullscreen();
+  else full.textContent='Not supported on this device';
+};
+document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?'Exit full screen':'Full screen');
+$('stage').addEventListener('click',()=>{if(document.fullscreenElement)$('play').click()});

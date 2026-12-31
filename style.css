@@ -13,3 +13,6 @@ body{font-family:Poppins,sans-serif;background:radial-gradient(at 15% 10%,#7a1f4
 #top>header{flex-direction:column!important;align-items:stretch!important}
 #stage{max-width:none!important;width:100%;aspect-ratio:auto!important;height:85vh}
 #stage img{object-fit:contain!important}
+
+#full{position:absolute;top:12px;right:12px;z-index:2}
+#stage:fullscreen{border-radius:0;background:#000}
