@@ -137,5 +137,5 @@ body:not(.playing) #eq.equalizer i{transform:scaleY(.10)!important;animation-pla
 #intro tspan{
   stroke-dasharray:10000;
   stroke-dashoffset:10000;
-  animation:draw 1.3s linear forwards;
+  animation:draw 1.5s linear forwards;
 }
