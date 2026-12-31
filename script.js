@@ -89,7 +89,7 @@ let startX=null,swiped=false;const stage=$('stage');stage.addEventListener('poin
 /* Original Dil Se intro animation */
 const intro=document.createElement('div');
 intro.id='intro';
-intro.innerHTML='<div class="box"><div class="big" aria-hidden="true">♥</div><svg class="word love" viewBox="0 0 600 240" role="img" aria-label="Dil Se"><text x="300" y="165" text-anchor="middle" xml:space="preserve"><tspan style="animation-delay:0.3s">D</tspan><tspan style="animation-delay:0.9s">i</tspan><tspan style="animation-delay:1.3s">l</tspan><tspan style="animation-delay:1.3s"> </tspan><tspan style="animation-delay:1.9s">S</tspan><tspan style="animation-delay:2.5s">e</tspan></text></svg></div>';
+intro.innerHTML='<div class="box"><div class="big" aria-hidden="true">♥</div><svg class="word love" viewBox="0 0 600 240" role="img" aria-label="Dil Se"><text x="300" y="165" text-anchor="middle" xml:space="preserve"><tspan style="animation-delay:0s">D</tspan><tspan style="animation-delay:.04s">i</tspan><tspan style="animation-delay:.08s">l</tspan><tspan style="animation-delay:.12s"> </tspan><tspan style="animation-delay:.16s">S</tspan><tspan style="animation-delay:.20s">e</tspan></text></svg></div>';
 document.body.append(intro);
 const closeIntro=()=>{intro.classList.add('gone');setTimeout(()=>intro.remove(),900)};
 intro.onclick=closeIntro;
