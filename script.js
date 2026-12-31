@@ -14,14 +14,20 @@ async function folder(name,types){
   }catch(e){return []}
 }
 let held=false;
+let turn=0;
 function slide(){
   if(!photos.length||held)return;
-  $('hint').hidden=true;k^=1;
-  layers[k].src=photos[p++%photos.length].url;
-  layers[k].style.cssText='opacity:1';
-  layers[k^1].style.cssText='opacity:0';
+  const url=photos[p++%photos.length].url,mine=++turn,pre=new Image();
+  pre.src=url;
+  pre.decode().catch(()=>{}).then(()=>{
+    if(mine!==turn)return;
+    $('hint').hidden=true;k^=1;
+    layers[k].src=url;
+    layers[k].style.cssText='opacity:1';
+    layers[k^1].style.cssText='opacity:0';
+    new Image().src=photos[p%photos.length].url;
+  });
 }
-let shuffle=false,repeat=false;
 function list(){
   const q=$('q').value.toLowerCase();
   $('list').replaceChildren(...songs.map((x,i)=>{
@@ -151,3 +157,11 @@ addEventListener('pointerup',e=>{
 });
 addEventListener('pointercancel',()=>{startX=null;held=false});
 stage.addEventListener('click',e=>{if(swiped){e.stopImmediatePropagation();swiped=false}},true);
+
+// Find lyrics for the current song
+const words=document.createElement('button');
+words.className='glass rounded-full px-5 py-3 mt-4';words.textContent='Lyrics';
+$('eq').after(words);
+words.onclick=()=>{
+  if(songs[cur])window.open('https://www.google.com/search?q='+encodeURIComponent(songs[cur].name+' lyrics'),'_blank','noopener');
+};
