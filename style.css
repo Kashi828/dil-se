@@ -132,37 +132,11 @@ body:not(.playing) #eq.equalizer i{transform:scaleY(.10)!important;animation-pla
 @media(max-width:600px){.gallery-page{padding:22px 14px 45px}.gallery-top{align-items:flex-start;flex-direction:column;margin-bottom:22px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo-viewer{padding:70px 12px}.viewer-arrow{width:36px;height:36px}.viewer-arrow.prev{left:8px}.viewer-arrow.next{right:8px}.viewer-caption{display:none}}
 
 
-/* Sequential handwritten lettering: finish each character before the next begins */
+
+/* Restore the original handwritten intro drawing from the supplied older project */
+#intro{z-index:1000}
 #intro tspan{
-  stroke-dasharray:10000;
-  stroke-dashoffset:10000;
-  animation:draw 0.68s linear forwards;
-}
-
-
-/* Homepage memories preview: compact responsive grid, no inner scrollbar */
-#mem .memory-wall{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-  overflow:visible;
-  overflow-x:visible;
-  padding:3px 2px 8px;
-  scroll-snap-type:none;
-}
-#mem .memory-wall img{
-  display:block;
-  width:100%;
-  max-width:none;
-  height:auto;
-  aspect-ratio:3/4;
-  object-fit:cover;
-  border-radius:17px;
-  scroll-snap-align:unset;
-}
-@media(max-width:900px){
-  #mem .memory-wall{grid-template-columns:repeat(3,minmax(0,1fr));}
-}
-@media(max-width:600px){
-  #mem .memory-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  stroke-dasharray:900;
+  stroke-dashoffset:900;
+  animation:draw 1.3s linear forwards;
 }
