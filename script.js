@@ -8,9 +8,8 @@ $('note').textContent=NOTE;
 
 async function folder(name,types){
   try{
-    const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${name}`);
-    if(!r.ok)return [];
-    return (await r.json()).filter(f=>types.test(f.name)).map(f=>({name:f.name.replace(/\.[^.]+$/,'').replace(/\(\d+k?\)/gi,'').replace(/_+/g,' ').replace(/\s+/g,' ').trim(),url:name+'/'+encodeURIComponent(f.name)}));
+    const r=await fetch('files.json',{cache:'no-store'});
+    return (await r.json())[name].filter(f=>types.test(f)).map(f=>({name:f.replace(/\.[^.]+$/,'').replace(/\(\d+k?\)/gi,'').replace(/_+/g,' ').replace(/\s+/g,' ').trim(),url:name+'/'+encodeURIComponent(f)}));
   }catch(e){return []}
 }
 let held=false;
