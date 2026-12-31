@@ -36,3 +36,17 @@ let saved=0;function remember(){if(!songs[cur])return;try{localStorage.setItem('
 a.addEventListener('timeupdate',()=>{if(Date.now()-saved>3000){saved=Date.now();remember()}});a.addEventListener('pause',remember);addEventListener('pagehide',remember);
 if('mediaSession'in navigator){const ms=navigator.mediaSession;a.addEventListener('play',()=>{ms.metadata=new MediaMetadata({title:songs[cur]?.name||'Dil Se',artist:'Dil Se'})});ms.setActionHandler('play',()=>a.play());ms.setActionHandler('pause',()=>a.pause());ms.setActionHandler('previoustrack',()=>step(-1));ms.setActionHandler('nexttrack',()=>step(1))}
 let startX=null,swiped=false;const stage=$('stage');stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;startX=e.clientX;swiped=false;held=true});addEventListener('pointerup',e=>{if(startX===null)return;const dx=e.clientX-startX,n=photos.length;startX=null;held=false;if(Math.abs(dx)>50&&n){swiped=true;if(dx>0)p=(p-2+n*2)%n;slide()}});addEventListener('pointercancel',()=>{startX=null;held=false});stage.addEventListener('click',e=>{if(swiped){e.stopImmediatePropagation();swiped=false}},true);
+
+
+/* Opening logo animation: tap anywhere or press Enter to skip */
+const intro=$('intro');
+let introDismissed=false;
+function closeIntro(){
+  if(introDismissed||!intro)return;
+  introDismissed=true;
+  intro.classList.add('gone');
+  setTimeout(()=>intro.remove(),900);
+}
+intro.addEventListener('click',closeIntro);
+intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();closeIntro()}});
+const introTimer=setTimeout(closeIntro,5600);
