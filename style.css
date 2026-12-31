@@ -31,3 +31,18 @@ body{font-family:Poppins,sans-serif;background:radial-gradient(at 15% 10%,#7a1f4
 body.playing #vinyl,body.playing #eq i{animation-play-state:running}
 @media(max-width:900px){#top>header{grid-template-columns:1fr}#stage{height:70vh}}
 @media(prefers-reduced-motion:reduce){#vinyl,#eq i{animation:none}}
+
+/* Opening animation */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-content:center;background:radial-gradient(#4a1232,#12040d 70%);cursor:pointer;transition:opacity .8s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro .box{position:relative;width:min(80vw,620px);height:320px;display:grid;place-content:center}
+#intro .big{position:absolute;inset:0;display:grid;place-content:center;font-size:300px;line-height:1;color:#ff4f7b;opacity:0;filter:drop-shadow(0 0 45px #ff4f7b);animation:pop 1s 2.8s forwards,beat 1s 3.8s infinite}
+#intro .word{position:relative;white-space:nowrap;font-size:clamp(80px,18vw,170px);color:#fff1ec;text-shadow:0 0 12px #ff8fb3,0 0 40px #ff4f7b}
+#intro .word span{display:block;padding:0 20px;clip-path:inset(-30% 100% -30% 0);animation:write 2.6s .3s linear forwards}
+#intro .word b{position:absolute;left:0;top:20%;font-size:50px;font-weight:400;animation:pencil 2.6s .3s linear forwards,hide .3s 2.9s forwards}
+@keyframes write{to{clip-path:inset(-30% 0 -30% 0)}}
+@keyframes pencil{0%,100%{margin-top:0}12%,37%,62%,87%{margin-top:40px}25%,50%,75%{margin-top:-10px}0%{left:0}100%{left:96%}}
+@keyframes hide{to{opacity:0}}
+@keyframes pop{from{transform:scale(.2)}to{opacity:.55;transform:scale(1)}}
+@keyframes beat{50%{transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}

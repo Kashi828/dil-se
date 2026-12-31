@@ -102,3 +102,12 @@ new MutationObserver(()=>{title.textContent=$('now').textContent}).observe($('no
 title.textContent=$('now').textContent;
 a.addEventListener('play',()=>{document.body.classList.add('playing');label.style.backgroundImage=$('disc').style.backgroundImage});
 a.addEventListener('pause',()=>document.body.classList.remove('playing'));
+
+// Opening animation: tap to skip
+const intro=document.createElement('div');
+intro.id='intro';
+intro.innerHTML='<div class="box"><div class="big" aria-hidden="true">♥</div><div class="word love"><span>Dil Se</span><b aria-hidden="true">✏️</b></div></div>';
+document.body.append(intro);
+const closeIntro=()=>{intro.classList.add('gone');setTimeout(()=>intro.remove(),900)};
+intro.onclick=closeIntro;
+setTimeout(closeIntro,5500);
