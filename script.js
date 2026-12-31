@@ -78,9 +78,7 @@ setInterval(()=>{
   document.body.append(h);setTimeout(()=>h.remove(),13000);
 },900);
 setInterval(slide,5000);
-folder('photos',/\.(jpe?g|png|webp|gif)$/i).then(async f=>{
-  // The owner can hide photos from the admin panel
-  if(f.length&&(await fetch(f[0].url,{method:'HEAD',cache:'no-store'}).catch(()=>({}))).status===403){f=[];$('hint').textContent='Photos are hidden right now ♥'}
+folder('photos',/\.(jpe?g|png|webp|gif)$/i).then(f=>{
   photos=f;slide();list();
   $('wall').replaceChildren(...f.map(x=>{const m=new Image();m.src=x.url;m.alt=x.name;m.loading='lazy';m.className='h-64 rounded-3xl snap-start';return m}));
 });
