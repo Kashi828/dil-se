@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170d1b"><meta name="description" content="Every little moment, together.">
+<title>Our Memories · Dil Se</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="gallery-page">
+<header class="gallery-top">
+<div><p class="eyebrow">CAPTURED MOMENTS</p><h1 class="gallery-heading">Our <em>memories.</em></h1><p class="gallery-sub">Every little moment, kept close.</p></div>
+<a class="gallery-back" href="index.html#mem">← Back to Dil Se</a>
+</header>
+<p id="gallery-count" class="gallery-count">LOADING MEMORIES…</p>
+<div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
+</main>
+<div id="photo-viewer" class="photo-viewer" role="dialog" aria-modal="true" aria-label="Photo viewer">
+<button id="viewer-close" class="viewer-close" aria-label="Close photo viewer">×</button>
+<button id="viewer-prev" class="viewer-arrow prev" aria-label="Previous photo">‹</button>
+<img id="viewer-image" alt="">
+<button id="viewer-next" class="viewer-arrow next" aria-label="Next photo">›</button>
+<div id="viewer-caption" class="viewer-caption"></div>
+<div class="viewer-tools"><button id="zoom-out" class="viewer-zoom" aria-label="Zoom out">−</button><button id="zoom-in" class="viewer-zoom" aria-label="Zoom in">＋</button><button id="zoom-reset" class="viewer-zoom" aria-label="Reset zoom">↺</button></div>
+</div>
+<script src="gallery.js"></script>
+</body></html>
