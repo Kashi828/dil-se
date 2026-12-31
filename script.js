@@ -3,7 +3,7 @@ const REPO='Kashi828/dil-se';
 const NOTE='Every song here reminds me of you.';
 
 const $=id=>document.getElementById(id),a=$('a'),layers=$('stage').querySelectorAll('img');
-let photos=[],songs=[],cur=0,p=0,k=0,shuffle=false,repeat=false;
+let photos=[],songs=[],cur=0,p=0,k=0,repeat=false;
 $('note').textContent=NOTE;
 
 async function folder(name,types){
@@ -42,13 +42,6 @@ function list(){
 }
 function step(d){
   if(!songs.length)return;
-  // Previous always returns to the preceding track; shuffle randomizes Next only.
-  if(d>0&&shuffle&&songs.length>1){
-    let next=cur;
-    while(next===cur)next=Math.floor(Math.random()*songs.length);
-    load(next,true);
-    return;
-  }
   load(cur+d,true);
 }
 function load(i,go){
@@ -72,8 +65,13 @@ a.addEventListener('timeupdate',()=>{$('t').textContent=time(a.currentTime);$('d
 $('vol').oninput=e=>a.volume=e.target.value;
 $('q').oninput=list;
 $('all').onclick=()=>songs.length?load(0,true):$('now').textContent='Add a song first';
-$('shuf').onclick=e=>{shuffle=!shuffle;e.target.classList.toggle('on',shuffle)};
-$('rep').onclick=e=>{repeat=!repeat;e.target.classList.toggle('on',repeat)};
+$('rep').onclick=()=>{
+  repeat=!repeat;
+  $('rep').classList.toggle('on',repeat);
+  $('rep').setAttribute('aria-pressed',String(repeat));
+  $('rep').setAttribute('aria-label',repeat?'Repeat on':'Repeat off');
+  $('rep').title=repeat?'Repeat on':'Repeat off';
+};
 a.ontimeupdate=()=>$('seek').value=a.currentTime/a.duration*100||0;
 $('seek').oninput=e=>{if(a.duration)a.currentTime=e.target.value/100*a.duration};
 
