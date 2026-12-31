@@ -10,7 +10,7 @@
 </head>
 <body>
 <nav class="sidebar glass">
-<a class="brand love" href="#top">Dil Se<span>♥</span></a>
+<a class="brand love" href="#top" aria-label="Dil Se"><span class="brand-name">Dil Se</span><span class="brand-heart">♥</span></a>
 <div class="nav-label">YOUR SPACE</div>
 <a class="nav-link active" href="#top">⌂ <span>Home</span></a>
 <a class="nav-link" href="#songs">♫ <span>Music</span></a>
@@ -38,5 +38,18 @@
 <div class="player-controls"><button id="prev" aria-label="Previous song">⏮</button><button id="play" class="play-btn" aria-label="Play">▶</button><button id="next" aria-label="Next song">⏭</button></div>
 <div class="player-extra"><button id="rep" aria-label="Repeat off" aria-pressed="false">↻</button><label>♫ <input id="vol" type="range" min="0" max="1" step=".05" value="1" aria-label="Volume"></label></div></div>
 </footer>
+<div id="intro" class="intro-screen" role="button" tabindex="0" aria-label="Dil Se opening animation. Tap to skip">
+  <div class="intro-content">
+    <div class="intro-glow-heart" aria-hidden="true">♥</div>
+    <svg class="intro-wordmark" viewBox="0 0 700 250" role="img" aria-label="Dil Se">
+      <text x="350" y="165" text-anchor="middle">
+        <tspan style="animation-delay:.2s">D</tspan><tspan style="animation-delay:.65s">i</tspan><tspan style="animation-delay:1s">l</tspan><tspan style="animation-delay:1.25s"> </tspan><tspan style="animation-delay:1.55s">S</tspan><tspan style="animation-delay:2s">e</tspan>
+      </text>
+      <text class="intro-heart-symbol" x="575" y="105">♥</text>
+    </svg>
+    <p class="intro-caption">A LITTLE WORLD OF OURS</p>
+    <span class="intro-skip">TAP TO CONTINUE</span>
+  </div>
+</div>
 <audio id="a" preload="metadata"></audio><script src="script.js"></script>
 </body></html>
