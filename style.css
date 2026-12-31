@@ -1,0 +1,9 @@
+body{font-family:Poppins,sans-serif;background:radial-gradient(at 15% 10%,#7a1f4b,transparent 55%),radial-gradient(at 90% 80%,#4b1d6b,transparent 55%),#1a0713;background-attachment:fixed}
+.love{font-family:'Great Vibes',cursive}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,220,200,.25);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.on{background:linear-gradient(120deg,#f7c9a8,#ff6f9c)!important;color:#2a0a1c!important}
+#stage img{transition:opacity 1.6s,transform 6s}
+.heart{position:fixed;bottom:-30px;color:#ff8fb3;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+.spin{animation:s 8s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.heart{display:none}.spin{animation:none}}

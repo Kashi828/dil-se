@@ -1,0 +1,79 @@
+// Change these two lines to make it yours
+const REPO='Kashi828/dil-se';
+const NOTE='Every song here reminds me of you.';
+
+const $=id=>document.getElementById(id),a=$('a'),layers=$('stage').querySelectorAll('img');
+let photos=[],songs=[],cur=0,p=0,k=0;
+$('note').textContent=NOTE;
+
+async function folder(name,types){
+  try{
+    const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${name}`);
+    if(!r.ok)return [];
+    return (await r.json()).filter(f=>types.test(f.name)).map(f=>({name:f.name.replace(/\.[^.]+$/,''),url:name+'/'+encodeURIComponent(f.name)}));
+  }catch(e){return []}
+}
+function slide(){
+  if(!photos.length)return;
+  $('hint').hidden=true;k^=1;
+  layers[k].src=photos[p++%photos.length].url;
+  layers[k].style.cssText='opacity:1;transform:scale(1.08)';
+  layers[k^1].style.cssText='opacity:0';
+}
+let shuffle=false,repeat=false;
+function list(){
+  const q=$('q').value.toLowerCase();
+  $('list').replaceChildren(...songs.map((x,i)=>{
+    if(!x.name.toLowerCase().includes(q))return '';
+    const li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('span'),m=document.createElement('span'),t=document.createElement('span');
+    b.className='w-full flex items-center gap-4 text-left rounded-2xl p-2 hover:bg-white/10'+(i===cur?' on':'');
+    n.className='w-6 text-center';n.textContent=i+1;
+    m.className='w-12 h-12 shrink-0 rounded-xl bg-cover bg-center bg-rose-900/60';
+    if(photos.length)m.style.backgroundImage=`url("${photos[i%photos.length].url}")`;
+    t.className='truncate';t.textContent=x.name;
+    b.append(n,m,t);b.onclick=()=>load(i,true);li.append(b);return li;
+  }));
+}
+function step(d){load(shuffle&&songs.length>1?cur+1+Math.floor(Math.random()*(songs.length-1)):cur+d,true)}
+function load(i,go){
+  if(!songs.length)return;
+  cur=(i+songs.length)%songs.length;a.src=songs[cur].url;$('now').textContent=songs[cur].name;list();
+  if(photos.length)$('disc').style.backgroundImage=`url("${photos[cur%photos.length].url}")`;
+  if(go)a.play().catch(()=>$('now').textContent='Can’t play this file');
+}
+$('file').onchange=e=>{
+  const n=songs.length;
+  for(const f of e.target.files)songs.push({name:f.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(f)});
+  if(songs.length>n)load(n,true);
+};
+$('play').onclick=()=>{if(!songs.length){$('now').textContent='Add a song first';return}a.paused?a.play():a.pause()};
+a.onplay=()=>{$('play').textContent='Pause';$('disc').classList.add('spin')};
+a.onpause=()=>{$('play').textContent='Play';$('disc').classList.remove('spin')};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+a.onended=()=>repeat?a.play():step(1);
+const time=v=>v?Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0'):'0:00';
+a.addEventListener('timeupdate',()=>{$('t').textContent=time(a.currentTime);$('d').textContent=time(a.duration)});
+$('vol').oninput=e=>a.volume=e.target.value;
+$('q').oninput=list;
+$('all').onclick=()=>songs.length?load(0,true):$('now').textContent='Add a song first';
+$('shuf').onclick=e=>{shuffle=!shuffle;e.target.classList.toggle('on',shuffle)};
+$('rep').onclick=e=>{repeat=!repeat;e.target.classList.toggle('on',repeat)};
+a.ontimeupdate=()=>$('seek').value=a.currentTime/a.duration*100||0;
+$('seek').oninput=e=>{if(a.duration)a.currentTime=e.target.value/100*a.duration};
+
+for(const s of ['Saanson Ki Mala Pe','Tum Hi Ho','Raabta','Kesariya','Pehla Nasha','Gehra Hua','Barbaad Saiyaara','Sahiba','Aarzu','Paro Aditya Rikhari','Channa Mereya','Agar Tum Saath Ho','Bekhayali']){
+  const l=document.createElement('a');l.className='glass rounded-full px-4 py-2 text-sm hover:bg-rose-300/30';
+  l.textContent=s;l.target='_blank';l.rel='noopener';
+  l.href='https://www.youtube.com/results?search_query='+encodeURIComponent(s+' song');$('yt').append(l);
+}
+setInterval(()=>{
+  const h=document.createElement('span');h.className='heart';h.textContent='♥';
+  h.style.cssText=`left:${Math.random()*100}vw;font-size:${12+Math.random()*22}px;animation-duration:${7+Math.random()*6}s`;
+  document.body.append(h);setTimeout(()=>h.remove(),13000);
+},900);
+setInterval(slide,5000);
+folder('photos',/\.(jpe?g|png|webp|gif)$/i).then(f=>{
+  photos=f;slide();list();
+  $('wall').replaceChildren(...f.map(x=>{const m=new Image();m.src=x.url;m.alt=x.name;m.loading='lazy';m.className='h-64 rounded-3xl snap-start';return m}));
+});
+folder('songs',/\.(mp3|m4a|ogg|wav)$/i).then(f=>{songs=f.concat(songs);load(0)});
