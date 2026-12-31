@@ -13,8 +13,55 @@ function step(d){if(!songs.length)return;if(d>0&&shuffle&&songs.length>1){let ne
 function load(i,go){if(!songs.length)return;cur=(i+songs.length)%songs.length;a.src=songs[cur].url;$('now').textContent=songs[cur].name;$('player-title').textContent=songs[cur].name;list();if(photos.length){$('disc').style.backgroundImage='url("'+photos[cur%photos.length].url+'")';$('label').style.backgroundImage='url("'+photos[cur%photos.length].url+'")'}if(go)a.play().catch(()=>$('now').textContent='Can’t play this file')}
 $('file').onchange=e=>{const n=songs.length;for(const f of e.target.files)songs.push({name:f.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(f)});if(songs.length>n)load(n,true);e.target.value=''};
 $('play').onclick=()=>{if(!songs.length){$('now').textContent='Add a song first';return}a.paused?a.play():a.pause()};
-a.onplay=()=>{$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Pause');document.body.classList.add('playing');list()};
-a.onpause=()=>{$('play').textContent='▶';$('play').setAttribute('aria-label','Play');document.body.classList.remove('playing');list()};
+
+/* Live frequency analyser for the vinyl-side equalizer */
+const eq=$('eq');
+for(let i=0;i<36;i++){const bar=document.createElement('i');bar.style.setProperty('--i',i);eq.append(bar)}
+let audioContext=null,audioAnalyser=null,audioSource=null,frequencyData=null,eqFrame=0;
+function startAudioVisualizer(){
+  try{
+    if(!audioContext){
+      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContextClass)throw new Error('Web Audio API unavailable');
+      audioContext=new AudioContextClass();
+      audioAnalyser=audioContext.createAnalyser();
+      audioAnalyser.fftSize=256;
+      audioAnalyser.smoothingTimeConstant=.78;
+      audioSource=audioContext.createMediaElementSource(a);
+      audioSource.connect(audioAnalyser);
+      audioAnalyser.connect(audioContext.destination);
+      frequencyData=new Uint8Array(audioAnalyser.frequencyBinCount);
+    }
+    if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
+    eq.classList.remove('eq-fallback');
+    cancelAnimationFrame(eqFrame);
+    const draw=()=>{
+      if(!audioAnalyser||a.paused)return;
+      audioAnalyser.getByteFrequencyData(frequencyData);
+      const bars=eq.children,total=bars.length;
+      for(let i=0;i<total;i++){
+        const position=i/(total-1);
+        const bin=Math.min(frequencyData.length-1,Math.floor(Math.pow(position,1.65)*(frequencyData.length*.78)));
+        const level=frequencyData[bin]/255;
+        const scale=.10+Math.pow(level,.8)*1.35;
+        bars[i].style.transform='scaleY('+scale.toFixed(2)+')';
+        bars[i].style.opacity=String(.48+level*.52);
+      }
+      eqFrame=requestAnimationFrame(draw);
+    };
+    draw();
+  }catch(error){
+    console.warn('Equalizer visualizer fallback:',error);
+    eq.classList.add('eq-fallback');
+  }
+}
+function stopAudioVisualizer(){
+  cancelAnimationFrame(eqFrame);
+  [...eq.children].forEach(bar=>{bar.style.transform='scaleY(.10)';bar.style.opacity='.45'});
+}
+
+a.onplay=()=>{$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Pause');document.body.classList.add('playing');startAudioVisualizer();list()};
+a.onpause=()=>{$('play').textContent='▶';$('play').setAttribute('aria-label','Play');document.body.classList.remove('playing');stopAudioVisualizer();list()};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);a.onended=()=>repeat?a.play():step(1);
 const time=v=>v&&isFinite(v)?Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0'):'0:00';
 a.addEventListener('timeupdate',()=>{$('t').textContent=time(a.currentTime);$('d').textContent=time(a.duration);$('seek').value=a.duration?a.currentTime/a.duration*100:0});
