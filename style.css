@@ -11,3 +11,28 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}.glass{background:
 @media(max-width:850px){body{padding:0 0 140px}.sidebar{position:sticky;inset:0 0 auto;width:auto;height:auto;border-radius:0 0 18px 18px;padding:9px 15px;display:flex;flex-direction:row;align-items:center;gap:8px}.brand{font-size:30px;margin:0 auto 0 0}.nav-label,.sidebar-note{display:none}.nav-link{padding:9px 10px;font-size:18px}.nav-link span{display:none}.main{padding:22px 18px}.hero{grid-template-columns:1fr}.stage{height:55vh;min-height:330px}.hero-info{padding:25px}.vinyl{width:150px;margin:14px auto 5px}.vinyl-label{width:58px}.section{margin-top:55px}.player{left:8px;right:8px;bottom:7px;padding:9px 12px}.player-main{grid-template-columns:1fr auto;gap:8px}.player-extra{display:none}.player-controls{gap:12px}.topbar h1{font-size:36px}.section-aside{display:none}}
 @media(max-width:480px){.main{padding:18px 13px}.topbar{align-items:start}.version-pill{font-size:8px;padding:8px}.topbar h1{font-size:32px}.stage{height:48vh;min-height:290px}.section-head{align-items:stretch;flex-direction:column}.search-wrap{width:100%}.music-toolbar{flex-wrap:wrap}.track-row{gap:9px;padding:9px}.track-art{width:38px;height:38px}.player-song{gap:7px}.disc{width:34px;height:34px}.player-controls{gap:8px}.player-controls button{font-size:15px}.player-controls .play-btn{width:35px;height:35px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Handwritten Dil Se wordmark */
+.love{font-family:'Great Vibes',cursive}
+.brand{display:flex;align-items:center;gap:8px;font-size:50px;line-height:1;color:#ffe4ed;letter-spacing:0;font-weight:400}
+.brand-name{font:inherit!important;color:inherit!important;vertical-align:baseline!important;margin:0!important}
+.brand-heart{font:30px 'DM Sans',sans-serif!important;color:#ffb4cb!important;line-height:1;vertical-align:middle!important;margin:0 0 3px!important;filter:drop-shadow(0 0 12px #ff8daf55)}
+@media(max-width:850px){.brand{font-size:39px;gap:5px}.brand-heart{font-size:25px!important;margin-bottom:2px!important}}
+
+/* Restored cinematic opening intro */
+.intro-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:radial-gradient(ellipse at 50% 45%,#642941 0,#35172b 42%,#130a17 100%);opacity:1;transition:opacity .85s ease,visibility .85s ease}
+.intro-screen.gone{opacity:0;visibility:hidden;pointer-events:none}
+.intro-content{position:relative;width:min(88vw,760px);text-align:center;display:grid;justify-items:center}
+.intro-wordmark{position:relative;width:100%;overflow:visible;filter:drop-shadow(0 0 12px #ff9cbd55) drop-shadow(0 0 35px #ff5d9840)}
+.intro-wordmark text{font-family:'Great Vibes',cursive;font-size:170px;fill:#ffe7ef}
+.intro-wordmark tspan{fill-opacity:0;stroke:#ffe7ef;stroke-width:1.5;stroke-dasharray:700;stroke-dashoffset:700;animation:intro-draw 1.25s ease forwards}
+.intro-wordmark .intro-heart-symbol{font-family:'DM Sans',sans-serif;font-size:64px;fill:#ff9cba;stroke:none;opacity:0;transform-box:fill-box;transform-origin:center;animation:intro-heart-pop .8s 2.35s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes intro-draw{65%{fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1}}
+.intro-glow-heart{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(180px,34vw,310px);line-height:1;color:#ff4f83;opacity:0;filter:drop-shadow(0 0 45px #ff4f83);pointer-events:none;animation:intro-heart-beat 1.4s 2.7s ease-in-out infinite}
+@keyframes intro-heart-pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes intro-heart-beat{0%{opacity:0;transform:scale(.65)}20%{opacity:.18;transform:scale(1)}50%{opacity:.12;transform:scale(1.08)}100%{opacity:.16;transform:scale(1)}}
+.intro-caption{margin:2px 0 0;color:#f4c9d7;font-size:10px;letter-spacing:4px;opacity:0;animation:intro-caption-in .8s 2.35s ease forwards}
+.intro-skip{margin-top:58px;color:#d7aebe;font-size:9px;letter-spacing:2.5px;opacity:0;animation:intro-caption-in .7s 3.1s ease forwards}
+@keyframes intro-caption-in{to{opacity:.75}}
+@media(max-width:600px){.intro-wordmark text{font-size:150px}.intro-skip{margin-top:42px}}
+@media(prefers-reduced-motion:reduce){.intro-screen *{animation:none!important}.intro-screen .intro-wordmark tspan{fill-opacity:1;stroke-dashoffset:0}.intro-screen .intro-heart-symbol{opacity:1}}
