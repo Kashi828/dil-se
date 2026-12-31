@@ -18,15 +18,15 @@ function ownerIsAuthorized(req) {
   return crypto.timingSafeEqual(expectedBytes, suppliedBytes);
 }
 
-function githubConfig() {
-  const repo = process.env.GITHUB_REPO;
+function githubConfig(requireToken = false) {
+  const repo = process.env.GITHUB_REPO || "Kashi828/dil-se";
   const token = process.env.GITHUB_TOKEN;
   const branch = process.env.GITHUB_BRANCH || "main";
 
-  if (!repo || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) {
+  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) {
     throw new Error("GITHUB_REPO must be in owner/repository format.");
   }
-  if (!token) throw new Error("GITHUB_TOKEN is not configured.");
+  if (requireToken && !token) throw new Error("GITHUB_TOKEN is not configured.");
 
   return { repo, token, branch };
 }
@@ -36,7 +36,7 @@ async function githubFetch(url, token, options = {}) {
     ...options,
     headers: {
       Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${token}`,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "dil-se-photo-toggle",
       ...(options.headers || {})
@@ -67,7 +67,7 @@ async function readSettings(config) {
 module.exports = async function handler(req, res) {
   if (req.method === "GET") {
     try {
-      const config = githubConfig();
+      const config = githubConfig(false);
       const settings = await readSettings(config);
       return send(res, 200, { photosEnabled: settings.photosEnabled });
     } catch (error) {
@@ -90,7 +90,7 @@ module.exports = async function handler(req, res) {
     : (req.body || {});
 
   try {
-    const config = githubConfig();
+    const config = githubConfig(true);
     const current = await readSettings(config);
 
     // The admin page uses this authenticated request to verify the owner key.
