@@ -140,3 +140,10 @@ body:not(.playing) #eq.equalizer i{transform:scaleY(.10)!important;animation-pla
   stroke-dashoffset:900;
   animation:draw 1.3s linear forwards;
 }
+
+
+/* Hide the complete S stroke until its own drawing delay begins */
+#intro tspan{
+  stroke-dasharray:10000!important;
+  stroke-dashoffset:10000!important;
+}
