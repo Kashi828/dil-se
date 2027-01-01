@@ -12,12 +12,13 @@ bar.innerHTML='<span aria-hidden="true">⌕</span><input type="search" placehold
 document.querySelector('.main').prepend(bar);
 const dock=document.createElement('div');
 dock.id='yt-dock';dock.hidden=true;dock.innerHTML='<button type="button">▼ Hide video (pauses)</button><div id="yt-player"></div>';
-document.body.append(dock);
+const main=document.querySelector('.main'),foot=main.querySelector('.footer-note');
+main.insertBefore(dock,foot?.parentNode===main?foot:null);
 const chip=document.createElement('button');
 chip.id='yt-chip';chip.type='button';chip.hidden=true;chip.textContent='▲ Show video';
-document.body.append(chip);
+dock.after(chip);
 const style=document.createElement('style');
-style.textContent='#topsearch{position:sticky;top:10px;z-index:25;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto 18px;padding:5px 5px 5px 18px;border-radius:999px;border:1px solid #ffdce640;background:#24122ceb;backdrop-filter:blur(18px);box-shadow:0 10px 30px #0007;color:#ff8cae}#topsearch:focus-within{border-color:#ff8cae;box-shadow:0 0 0 3px #ff8cae33}#topsearch input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:16px;padding:8px 0}#topsearch button{border:0;border-radius:999px;padding:10px 20px;font-weight:700;color:#2a0a1c;background:linear-gradient(120deg,#f4c0ce,#ff8cae)}@media(max-width:850px){#topsearch{top:8px;margin-bottom:12px}#topsearch button{padding:10px 14px}}#yt-dock{position:fixed;right:16px;bottom:130px;z-index:35;width:320px;border-radius:16px;overflow:hidden;background:#000;border:1px solid #ffdce640;box-shadow:0 14px 40px #000a}#yt-dock[hidden],#yt-chip[hidden]{display:none}#yt-dock iframe{display:block;width:100%;height:200px;border:0}#yt-dock button{width:100%;border:0;padding:8px;background:#24122c;color:#ffb3c9;font-weight:700}#yt-chip{position:fixed;right:16px;bottom:130px;z-index:35;border:1px solid #ff8cae;border-radius:999px;padding:10px 16px;background:#24122c;color:#fff}@media(max-width:850px){#yt-dock{right:8px;bottom:210px;width:240px}#yt-chip{right:8px;bottom:210px}}#suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;margin:0;padding:6px;list-style:none;border-radius:18px;border:1px solid #ffdce640;background:#24122cfa;box-shadow:0 16px 40px #000a}#suggest[hidden]{display:none}#suggest li{padding:10px 14px;border-radius:12px;cursor:pointer;color:#fff}#suggest li:hover,#suggest li.on{background:#ff8cae33}';
+style.textContent='#topsearch{position:sticky;top:10px;z-index:25;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto 18px;padding:5px 5px 5px 18px;border-radius:999px;border:1px solid #ffdce640;background:#24122ceb;backdrop-filter:blur(18px);box-shadow:0 10px 30px #0007;color:#ff8cae}#topsearch:focus-within{border-color:#ff8cae;box-shadow:0 0 0 3px #ff8cae33}#topsearch input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:16px;padding:8px 0}#topsearch button{border:0;border-radius:999px;padding:10px 20px;font-weight:700;color:#2a0a1c;background:linear-gradient(120deg,#f4c0ce,#ff8cae)}@media(max-width:850px){#topsearch{top:8px;margin-bottom:12px}#topsearch button{padding:10px 14px}}#yt-dock{width:100%;max-width:640px;margin:28px auto;border-radius:18px;overflow:hidden;background:#000;border:1px solid #ffdce640}#yt-dock[hidden],#yt-chip[hidden]{display:none}#yt-dock iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0}#yt-dock button{width:100%;border:0;padding:10px;background:#24122c;color:#ffb3c9;font-weight:700}#yt-chip{display:block;margin:28px auto;border:1px solid #ff8cae;border-radius:999px;padding:10px 18px;background:#24122c;color:#fff}#suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;margin:0;padding:6px;list-style:none;border-radius:18px;border:1px solid #ffdce640;background:#24122cfa;box-shadow:0 16px 40px #000a}#suggest[hidden]{display:none}#suggest li{padding:10px 14px;border-radius:12px;cursor:pointer;color:#fff}#suggest li:hover,#suggest li.on{background:#ff8cae33}';
 document.head.append(style);
 const input=bar.querySelector('input'),status=box.querySelector('[role=status]'),list=box.querySelector('ul');
 let results=[],at=0,online=false,player,ready;
@@ -42,6 +43,7 @@ async function play(i){
   at=(i+results.length)%results.length;
   const song=results[at];
   pauseAudio();online=true;dock.hidden=false;chip.hidden=true;
+  dock.scrollIntoView({behavior:'smooth',block:'center'});
   $('now').textContent=$('player-title').textContent=song.title+' · '+song.artist;
   await api();
   if(!online)return;
