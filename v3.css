@@ -129,3 +129,5 @@ body.playing .hero .vinyl{animation-duration:3.5s!important}
 .mixer .balance input{flex:1;accent-color:#ff8cae}
 @media(min-width:1200px){.hero{grid-template-columns:minmax(0,380px) minmax(0,1fr) minmax(300px,340px)!important;max-width:1600px}}
 @media(min-width:851px) and (max-width:1199px){.mixer{grid-column:1/-1}}
+
+.mixer select{flex:1;padding:8px;border-radius:10px;border:1px solid #ffdce640;background:#24122c;color:#fff;font:inherit}
