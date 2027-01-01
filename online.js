@@ -12,9 +12,9 @@ bar.innerHTML='<span aria-hidden="true">⌕</span><input type="search" placehold
 document.querySelector('.main').prepend(bar);
 const dock=document.createElement('div');
 dock.id='yt-dock';dock.hidden=true;dock.innerHTML='<button type="button" aria-label="Close online song">×</button><div id="yt-player"></div>';
-document.body.append(dock);
+box.querySelector('[role=status]').after(dock);
 const style=document.createElement('style');
-style.textContent='#topsearch{position:sticky;top:10px;z-index:25;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto 18px;padding:5px 5px 5px 18px;border-radius:999px;border:1px solid #ffdce640;background:#24122ceb;backdrop-filter:blur(18px);box-shadow:0 10px 30px #0007;color:#ff8cae}#topsearch:focus-within{border-color:#ff8cae;box-shadow:0 0 0 3px #ff8cae33}#topsearch input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:16px;padding:8px 0}#topsearch button{border:0;border-radius:999px;padding:10px 20px;font-weight:700;color:#2a0a1c;background:linear-gradient(120deg,#f4c0ce,#ff8cae)}@media(max-width:850px){#topsearch{top:8px;margin-bottom:12px}#topsearch button{padding:10px 14px}}#yt-dock{position:fixed;right:18px;bottom:130px;z-index:35;width:320px;height:200px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 12px 40px #000a}#yt-dock[hidden]{display:none}#yt-dock iframe{width:100%;height:100%;border:0}#yt-dock button{position:absolute;left:0;top:-0px;z-index:1;background:#000a;color:#fff;border:0;width:32px;height:32px}@media(max-width:850px){#yt-dock{right:8px;bottom:210px;width:240px;height:200px}}';
+style.textContent='#topsearch{position:sticky;top:10px;z-index:25;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto 18px;padding:5px 5px 5px 18px;border-radius:999px;border:1px solid #ffdce640;background:#24122ceb;backdrop-filter:blur(18px);box-shadow:0 10px 30px #0007;color:#ff8cae}#topsearch:focus-within{border-color:#ff8cae;box-shadow:0 0 0 3px #ff8cae33}#topsearch input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:16px;padding:8px 0}#topsearch button{border:0;border-radius:999px;padding:10px 20px;font-weight:700;color:#2a0a1c;background:linear-gradient(120deg,#f4c0ce,#ff8cae)}@media(max-width:850px){#topsearch{top:8px;margin-bottom:12px}#topsearch button{padding:10px 14px}}#yt-dock{position:relative;width:100%;max-width:420px;aspect-ratio:16/9;min-height:200px;margin:0 0 12px;border-radius:16px;overflow:hidden;background:#000;border:1px solid #ffdce633}#yt-dock[hidden]{display:none}#yt-dock iframe{width:100%;height:100%;border:0}#yt-dock button{position:absolute;left:0;top:0;z-index:1;background:#000a;color:#fff;border:0;width:32px;height:32px}#suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;margin:0;padding:6px;list-style:none;border-radius:18px;border:1px solid #ffdce640;background:#24122cfa;box-shadow:0 16px 40px #000a}#suggest[hidden]{display:none}#suggest li{padding:10px 14px;border-radius:12px;cursor:pointer;color:#fff}#suggest li:hover,#suggest li.on{background:#ff8cae33}';
 document.head.append(style);
 const input=bar.querySelector('input'),status=box.querySelector('[role=status]'),list=box.querySelector('ul');
 let results=[],at=0,online=false,player,ready;
@@ -98,9 +98,47 @@ bar.addEventListener('submit',e=>{
   e.preventDefault();
   const q=input.value.trim();
   if(!q)return;
-  input.blur();
+  input.blur();hideHints();
   document.querySelector('.sidebar a[href="#songs"]')?.click();
   search(q);
   box.scrollIntoView({block:'start'});
 });
+
+// Suggestions while typing
+const hints=document.createElement('ul');
+hints.id='suggest';hints.hidden=true;bar.append(hints);
+input.autocomplete='off';
+let wait,latest=0,picked=-1;
+function hideHints(){clearTimeout(wait);latest++;hints.hidden=true;picked=-1}
+function choose(text){input.value=text;bar.requestSubmit()}
+input.addEventListener('input',()=>{
+  hideHints();
+  const q=input.value.trim();
+  if(q.length<2)return;
+  const mine=latest;
+  wait=setTimeout(async()=>{
+    try{
+      const r=await fetch('/api/music?suggest=1&q='+encodeURIComponent(q));
+      const words=r.ok?await r.json():[];
+      if(mine!==latest||!words.length)return;
+      hints.replaceChildren(...words.map(w=>{const li=document.createElement('li');li.textContent=w;li.onpointerdown=e=>e.preventDefault();li.onclick=()=>choose(w);return li}));
+      hints.hidden=false;
+    }catch(e){}
+  },250);
+});
+input.addEventListener('keydown',e=>{
+  if(e.key==='Escape')return hideHints();
+  const rows=hints.children;
+  if(hints.hidden||!rows.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();
+    picked=(picked+(e.key==='ArrowDown'?1:picked<0?0:-1)+rows.length)%rows.length;
+    [...rows].forEach((r,i)=>r.classList.toggle('on',i===picked));
+  }
+  if(e.key==='Enter'&&picked>=0){e.preventDefault();choose(rows[picked].textContent)}
+});
+input.addEventListener('blur',hideHints);
+
+// Pause if the video's section is closed, since YouTube playback must stay visible on the page
+new MutationObserver(()=>{if(online&&!dock.offsetParent)player?.pauseVideo?.()}).observe(document.body,{attributes:true,attributeFilter:['data-tab']});
 })();

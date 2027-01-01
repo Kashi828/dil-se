@@ -6,10 +6,13 @@ from ytmusicapi import YTMusic
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        query = parse_qs(urlparse(self.path).query).get('q', [''])[0].strip()[:80]
+        params = parse_qs(urlparse(self.path).query)
+        query = params.get('q', [''])[0].strip()[:80]
         status, data = 200, []
         try:
-            if query:
+            if query and 'suggest' in params:
+                data = YTMusic().get_search_suggestions(query)[:7]
+            elif query:
                 for s in YTMusic().search(query, filter='songs', limit=15)[:15]:
                     if s.get('videoId'):
                         data.append({'id': s['videoId'], 'title': s.get('title', ''),
