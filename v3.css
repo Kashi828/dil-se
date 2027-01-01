@@ -1,0 +1,33 @@
+/* v3: phone layout and extra controls */
+.v3-btn{border:1px solid #ffdce633;background:#ffffff10;color:inherit;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px}
+.v3-more{display:none}
+@media(max-width:850px){
+  body{padding:0 0 210px!important}
+  .sidebar{position:fixed!important;inset:auto 0 0!important;top:auto!important;width:auto!important;height:auto!important;z-index:40!important;display:grid!important;grid-template-columns:repeat(4,1fr);gap:4px!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;border-radius:18px 18px 0 0!important;background:#1d0f22f5!important}
+  .sidebar .brand,.sidebar .nav-label,.sidebar .sidebar-note{display:none!important}
+  .sidebar .nav-link{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;margin:0!important;padding:4px!important;font-size:18px;border-radius:12px;background:none!important;box-shadow:none!important}
+  .sidebar .nav-link span{display:block!important;font-size:11px}
+  .sidebar .nav-link.tab-on{background:#ff8cae2e!important;color:#ff8cae}
+  body[data-tab="home"] :is(#songs,#mem,#more),body[data-tab="songs"] :is(.hero,#mem,#more),body[data-tab="mem"] :is(.hero,#songs,#more),body[data-tab="more"] :is(.hero,#songs,#mem){display:none!important}
+  body:not([data-tab="home"]) .topbar{display:none!important}
+  .main{padding:14px!important}
+  .section{margin-top:8px!important}
+  .topbar h1{font-size:28px!important}
+  .hero{display:flex!important;flex-direction:column;gap:14px}
+  .stage{width:100%!important}
+  .hero-info{width:100%!important;text-align:center}
+  .hero-info .vinyl,.hero-info .equalizer,.hero-info .mini-tag{display:none!important}
+  .track-row{min-height:58px}
+  .track-row:hover{transform:none}
+  .memory-wall{grid-template-columns:repeat(2,1fr)!important}
+  .player{left:8px!important;right:8px!important;bottom:calc(68px + env(safe-area-inset-bottom))!important;padding:8px 12px!important}
+  .player-main{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important}
+  .player-song{flex:1;min-width:0;display:flex!important}
+  .player-meta{min-width:0}
+  .player-meta b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:36vw}
+  .player-controls{display:flex!important;gap:2px!important}
+  .player-controls button{min-width:40px;min-height:40px}
+  .v3-more{display:block}
+  .player-extra{display:none!important}
+  .player.open .player-extra{display:flex!important;flex-basis:100%;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+}
