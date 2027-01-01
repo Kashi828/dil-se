@@ -102,6 +102,9 @@ async function search(q){
       const plus=document.createElement('button');
       plus.type='button';plus.className='filter-btn';plus.textContent='＋ Playlist';
       plus.onclick=()=>window.addToPlaylist?.(s,li);
+      const art=document.createElement('img');
+      art.src='https://i.ytimg.com/vi/'+encodeURIComponent(s.id)+'/mqdefault.jpg';art.alt='';art.loading='lazy';
+      b.prepend(art);
       li.append(b,plus);return li;
     }));
   }catch(e){status.textContent='Search is unavailable right now.'}

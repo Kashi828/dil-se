@@ -78,3 +78,21 @@ body::before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none
 
 /* Fix: keep the script logo from being cut off */
 .brand,.brand-name{overflow:visible!important;line-height:1.5!important;padding-top:.15em!important;padding-inline:.12em .2em!important}
+
+/* Search results as tidy cards */
+#songs>div:first-child>.track-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding:0;list-style:none}
+#songs>div:first-child>.track-list li{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border-radius:18px;border:1px solid #ffdce626;background:#ffffff0d}
+#songs>div:first-child>.track-list .track-row{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0;border:0;background:none;flex:1;transform:none}
+#songs>div:first-child>.track-list img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+#songs>div:first-child>.track-list .track-name{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.4}
+
+/* Portrait photo and player */
+.hero{display:grid!important;grid-template-columns:repeat(2,minmax(0,430px))!important;justify-content:center;align-items:stretch;gap:24px}
+.hero .stage{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:9/14!important}
+.hero .hero-info{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+@media(max-width:850px){
+  .hero{grid-template-columns:minmax(0,420px)!important}
+  .hero .stage{aspect-ratio:3/4!important}
+  #songs>div:first-child>.track-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+.stage:fullscreen{aspect-ratio:auto!important}
