@@ -1,3 +1,181 @@
 {
-  "photosEnabled": true
+  "photosEnabled": true,
+  "heading": "A LITTLE WORLD OF YOURS",
+  "caption": "Little moments, forever.",
+  "note": "Every song here reminds me of you.",
+  "fit": "cover",
+  "speed": 5,
+  "accent": "#ff8cae",
+  "hearts": true,
+  "intro": true,
+  "photos": {
+    "WhatsApp Image 2026-12-31 at 14.34.50.jpeg": {
+      "x": 50,
+      "y": 25,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.34.59.jpeg": {
+      "x": 51,
+      "y": 31,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.35.28.jpeg": {
+      "x": 51,
+      "y": 21,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.35.52.jpeg": {
+      "x": 61,
+      "y": 23,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.36.07.jpeg": {
+      "x": 38,
+      "y": 35,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.11.jpeg": {
+      "x": 73,
+      "y": 59,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.12.jpeg": {
+      "x": 66,
+      "y": 51,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.14 (1).jpeg": {
+      "x": 44,
+      "y": 60,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.14 (2).jpeg": {
+      "x": 61,
+      "y": 43,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.14 (3).jpeg": {
+      "x": 44,
+      "y": 55,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.14.jpeg": {
+      "x": 57,
+      "y": 32,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.15 (1).jpeg": {
+      "x": 43,
+      "y": 51,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.15 (2).jpeg": {
+      "x": 48,
+      "y": 43,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.15.jpeg": {
+      "x": 49,
+      "y": 63,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.16 (1).jpeg": {
+      "x": 51,
+      "y": 56,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.16.jpeg": {
+      "x": 59,
+      "y": 46,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.17 (1).jpeg": {
+      "x": 54,
+      "y": 54,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.17 (2).jpeg": {
+      "x": 52,
+      "y": 46,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.17 (3).jpeg": {
+      "x": 45,
+      "y": 48,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.17.jpeg": {
+      "x": 44,
+      "y": 38,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.18 (1).jpeg": {
+      "x": 44,
+      "y": 41,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.18 (2).jpeg": {
+      "x": 33,
+      "y": 39,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.18.jpeg": {
+      "x": 47,
+      "y": 45,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.19 (1).jpeg": {
+      "x": 49,
+      "y": 62,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.19 (2).jpeg": {
+      "x": 50,
+      "y": 46,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.19.jpeg": {
+      "x": 40,
+      "y": 31,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.20 (1).jpeg": {
+      "x": 64,
+      "y": 40,
+      "hide": false,
+      "caption": ""
+    },
+    "WhatsApp Image 2026-12-31 at 14.46.20.jpeg": {
+      "x": 47,
+      "y": 28,
+      "hide": false,
+      "caption": ""
+    }
+  }
 }
