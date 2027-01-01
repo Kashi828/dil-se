@@ -56,3 +56,22 @@ body::before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none
   .track-row:hover .track-play{scale:1.25}
 }
 @media(prefers-reduced-motion:reduce){body::before,.brand,.brand-name,.brand-heart,.topbar h1 em,.track-art,.panel,.row{animation:none!important}.reveal{opacity:1;translate:none}}
+
+/* Fix: long song names must not stretch the music page */
+.track-list{grid-template-columns:minmax(0,1fr)}
+.track-list li,.track-row,#songs,.main{min-width:0;max-width:100%}
+@media(max-width:850px){
+  body{overflow-x:hidden}
+  #songs .section-head{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  #songs .section-head h2{font-size:24px}
+  #songs .search-wrap{width:100%;min-width:0;box-sizing:border-box}
+  .search-wrap input{font-size:16px}
+  .music-toolbar{flex-wrap:wrap;gap:8px}
+  .music-toolbar>span{flex-basis:100%}
+  .music-toolbar .filter-btn,.music-toolbar .upload-btn{flex:1;text-align:center;min-height:40px;box-sizing:border-box}
+  .track-row{gap:8px;padding:8px;width:100%;box-sizing:border-box}
+  .track-number{display:none}
+  .track-art{width:44px;height:44px}
+  .track-name{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35;overflow-wrap:anywhere}
+  .track-play,.track-fav{flex-shrink:0;min-width:36px;min-height:40px}
+}
