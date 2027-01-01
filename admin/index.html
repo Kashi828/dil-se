@@ -36,6 +36,7 @@
     #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}#grid .f{margin:0;align-content:start}
     .pic{position:relative;cursor:crosshair}.pic img{width:100%;display:block;border-radius:12px}
     .pic i{position:absolute;width:18px;height:18px;margin:-9px;border:3px solid #fff;border-radius:50%;background:#ff4f7b;pointer-events:none}
+    #grid .view{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
     #save{position:sticky;bottom:10px;width:100%}
   </style>
 </head>
@@ -151,9 +152,11 @@
       $("grid").replaceChildren(...files.map(name => {
         const o = picked[name] ||= { x: 50, y: 25, hide: false, caption: "" };
         const card = document.createElement("div"); card.className = "f";
-        card.innerHTML = '<div class="pic"><img loading="lazy" alt=""><i></i></div><input placeholder="Caption" maxlength="120"><span><input type="checkbox"> Hide</span>';
+        card.innerHTML = '<div class="pic"><img loading="lazy" alt=""><i></i></div><small>Home screen view</small><img class="view" alt=""><input placeholder="Caption" maxlength="120"><span><input type="checkbox"> Hide</span>';
         const pic = card.firstChild, dot = pic.lastChild, [text, hide] = card.querySelectorAll("input");
-        const place = () => { dot.style.left = o.x + "%"; dot.style.top = o.y + "%"; };
+        const view = card.querySelector(".view");
+        view.src = "/photos/" + encodeURIComponent(name);
+        const place = () => { dot.style.left = o.x + "%"; dot.style.top = o.y + "%"; view.style.objectPosition = o.x + "% " + o.y + "%"; };
         pic.firstChild.src = "/photos/" + encodeURIComponent(name); place();
         pic.onclick = e => { const r = pic.getBoundingClientRect(); o.x = Math.round((e.clientX - r.left) / r.width * 100); o.y = Math.round((e.clientY - r.top) / r.height * 100); place(); };
         text.value = o.caption; text.oninput = () => o.caption = text.value;

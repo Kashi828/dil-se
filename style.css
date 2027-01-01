@@ -223,3 +223,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff8c
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .no-hearts .heart{display:none}.stage-caption[hidden]{display:none}
+
+/* Full screen always shows the whole photo; the home frame keeps the chosen face position */
+.stage:fullscreen .slide-image{object-fit:contain!important;object-position:center!important;transform:none!important}
+.stage:fullscreen .stage-shade,.stage:fullscreen .stage-caption{display:none}
