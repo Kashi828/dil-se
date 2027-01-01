@@ -1,5 +1,6 @@
 // v3: tabs on phones, expandable player and sleep timer
 (()=>{
+if(!document.querySelector('.player'))return;
 const phone=matchMedia('(max-width:850px)');
 const links=[...document.querySelectorAll('.sidebar .nav-link')];
 function tab(name){
@@ -37,4 +38,18 @@ sleep.onclick=()=>{
   sleep.textContent=next?`☾ ${next} min`:'☾ Sleep';
 };
 
+})();
+
+// v3: sections and photos fade up as they scroll into view
+(()=>{
+if(!('IntersectionObserver' in window))return;
+const seen=new IntersectionObserver(list=>list.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('seen');seen.unobserve(e.target);
+  setTimeout(()=>e.target.classList.remove('reveal','seen'),900);
+}),{threshold:.05});
+const watch=()=>document.querySelectorAll('.section,.gallery-card:not([data-v3])').forEach(el=>{el.dataset.v3=1;el.classList.add('reveal');seen.observe(el)});
+watch();
+const grid=document.getElementById('gallery-grid');
+if(grid)new MutationObserver(watch).observe(grid,{childList:true});
 })();
