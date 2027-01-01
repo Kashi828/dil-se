@@ -1,7 +1,7 @@
 const REPO='Kashi828/dil-se';
 const NOTE='Every song here reminds me of you.';
 const $=id=>document.getElementById(id),a=$('a'),layers=$('stage').querySelectorAll('.slide-image');
-let photos=[],songs=[],cur=0,p=0,k=0,shuffle=false,repeat=false,showFavs=false,favourites=new Set();
+let photos=[],songs=[],cur=0,p=0,k=0,shuffle=false,repeat=0,showFavs=false,favourites=new Set();
 $('note').textContent=NOTE;
 try{favourites=new Set(JSON.parse(localStorage.getItem('dilse-favourites')||'[]'))}catch(e){}
 async function folder(name,types){try{const r=await fetch('files.json',{cache:'no-store'});return (await r.json())[name].filter(f=>types.test(f)).map(f=>({name:f.replace(/\.[^.]+$/,'').replace(/\(\d+k?\)/gi,'').replace(/_+/g,' ').replace(/\s+/g,' ').trim(),url:name+'/'+encodeURIComponent(f)}))}catch(e){return []}}
@@ -62,14 +62,28 @@ function stopAudioVisualizer(){
 
 a.onplay=()=>{$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Pause');document.body.classList.add('playing');startAudioVisualizer();list()};
 a.onpause=()=>{$('play').textContent='▶';$('play').setAttribute('aria-label','Play');document.body.classList.remove('playing');stopAudioVisualizer();list()};
-$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);a.onended=()=>repeat?a.play():step(1);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);a.onended=()=>{
+  if(repeat===2){a.currentTime=0;a.play();return}
+  if(repeat===0&&!shuffle&&cur===songs.length-1){load(0);return}
+  step(1);
+};
 const time=v=>v&&isFinite(v)?Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0'):'0:00';
 a.addEventListener('timeupdate',()=>{$('t').textContent=time(a.currentTime);$('d').textContent=time(a.duration);$('seek').value=a.duration?a.currentTime/a.duration*100:0});
 $('seek').oninput=e=>{if(a.duration)a.currentTime=e.target.value/100*a.duration};$('vol').oninput=e=>a.volume=Number(e.target.value);$('q').oninput=list;
 $('all').onclick=()=>songs.length?load(0,true):$('now').textContent='Add a song first';
 $('shuf').onclick=()=>{shuffle=!shuffle;$('shuf').classList.toggle('on',shuffle);$('shuf').setAttribute('aria-pressed',String(shuffle));$('shuf').textContent=shuffle?'⤨ Shuffle on':'⤨ Shuffle'};
 $('fav-filter').onclick=()=>{showFavs=!showFavs;$('fav-filter').setAttribute('aria-pressed',String(showFavs));list()};
-$('rep').onclick=()=>{repeat=!repeat;$('rep').classList.toggle('on',repeat);$('rep').setAttribute('aria-pressed',String(repeat));$('rep').setAttribute('aria-label',repeat?'Repeat on':'Repeat off')};
+// Repeat button: off, all songs, this song
+function showRepeat(){
+  const text=['Repeat off','Repeat all','Repeat this song'][repeat];
+  $('rep').textContent=['↻','↻ All','↻ 1'][repeat];
+  $('rep').classList.toggle('on',repeat>0);
+  $('rep').setAttribute('aria-pressed',String(repeat>0));
+  $('rep').setAttribute('aria-label',text);$('rep').title=text;
+}
+try{repeat=Number(localStorage.getItem('dilse-repeat'))%3||0}catch(e){repeat=0}
+showRepeat();
+$('rep').onclick=()=>{repeat=(repeat+1)%3;try{localStorage.setItem('dilse-repeat',repeat)}catch(e){}showRepeat()};
 for(const s of ['Saanson Ki Mala Pe','Tum Hi Ho','Raabta','Kesariya','Pehla Nasha','Gehra Hua','Barbaad Saiyaara','Sahiba','Aarzu','Paro Aditya Rikhari','Channa Mereya','Agar Tum Saath Ho','Bekhayali']){const l=document.createElement('a');l.textContent=s;l.target='_blank';l.rel='noopener';l.href='https://www.youtube.com/results?search_query='+encodeURIComponent(s+' song');$('yt').append(l)}
 setInterval(()=>{const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.cssText='position:fixed;bottom:-25px;left:'+Math.random()*100+'vw;color:#ff8fb3;pointer-events:none;z-index:1;animation:float-heart 9s linear forwards;font-size:'+(12+Math.random()*20)+'px';document.body.append(h);setTimeout(()=>h.remove(),9500)},1800);
 const heartStyle=document.createElement('style');heartStyle.textContent='@keyframes float-heart{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}';document.head.append(heartStyle);
@@ -126,3 +140,11 @@ if('IntersectionObserver'in window){
   },{rootMargin:'-22% 0px -58% 0px',threshold:[0,.15,.35,.6]});
   navTargets.forEach(section=>navObserver.observe(section));
 }
+
+// Keyboard: space plays or pauses, Shift + arrows change song
+addEventListener('keydown',e=>{
+  if(e.target.closest('input,button,a'))return;
+  if(e.code==='Space'){e.preventDefault();$('play').click()}
+  if(e.shiftKey&&e.code==='ArrowRight')step(1);
+  if(e.shiftKey&&e.code==='ArrowLeft')step(-1);
+});

@@ -204,3 +204,20 @@ body:not(.playing) #eq.equalizer i{transform:scaleY(.10)!important;animation-pla
 /* Original handwriting timing; each letter stays hidden until its turn */
 #intro tspan{opacity:0;stroke-dasharray:1100;stroke-dashoffset:1100;animation-name:draw;animation-duration:1.3s;animation-timing-function:linear;animation-fill-mode:forwards}
 @keyframes draw{0%{opacity:0}2%{opacity:1}70%{fill-opacity:0}100%{opacity:1;stroke-dashoffset:0;fill-opacity:1}}
+
+/* Polish: clear button states, current song, softer motion */
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#a8486b transparent}
+button,.upload-btn,.memory-more,.nav-link{transition:transform .15s,background .2s,box-shadow .2s}
+button:hover,.upload-btn:hover,.memory-more:hover{filter:brightness(1.15)}
+button:active{transform:scale(.94)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff8cae;outline-offset:2px}
+#rep,#shuf{border-radius:999px;min-width:44px;min-height:36px;padding-inline:12px;white-space:nowrap}
+#rep.on,#shuf.on,#shuf[aria-pressed="true"]{background:linear-gradient(120deg,#f4c0ce,#ff8cae)!important;color:#2a0a1c!important;font-weight:700}
+.play-btn{box-shadow:0 0 22px #ff8cae88}
+.track-row{border-radius:14px;transition:background .2s,transform .2s}
+.track-row:hover{background:#ffffff12;transform:translateX(4px)}
+.track-row.current{background:linear-gradient(90deg,#ff8cae33,transparent);box-shadow:inset 3px 0 #ff8cae}
+.player{backdrop-filter:blur(22px);border:1px solid #ffdce633}
+.memory-wall img{transition:transform .35s}
+.memory-wall img:hover{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
