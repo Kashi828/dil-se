@@ -60,7 +60,28 @@ async function readSettings(config) {
 
   return {
     sha: file.sha,
-    photosEnabled: saved.photosEnabled !== false
+    ...clean(saved)
+  };
+}
+
+function clean(input) {
+  const text = (v, d) => typeof v === "string" ? v.slice(0, 120) : d;
+  const num = (v, d, min, max) => Number.isFinite(+v) ? Math.min(max, Math.max(min, +v)) : d;
+  const photos = {};
+  for (const [name, o] of Object.entries(input.photos || {}).slice(0, 300)) {
+    photos[name] = { x: num(o.x, 50, 0, 100), y: num(o.y, 25, 0, 100), hide: o.hide === true, caption: text(o.caption, "") };
+  }
+  return {
+    photosEnabled: input.photosEnabled !== false,
+    heading: text(input.heading, "A LITTLE WORLD OF YOURS"),
+    caption: text(input.caption, "Little moments, forever."),
+    note: text(input.note, "Every song here reminds me of you."),
+    fit: input.fit === "contain" ? "contain" : "cover",
+    speed: num(input.speed, 5, 2, 30),
+    accent: /^#[0-9a-f]{6}$/i.test(input.accent) ? input.accent : "#ff8cae",
+    hearts: input.hearts !== false,
+    intro: input.intro !== false,
+    photos
   };
 }
 
@@ -69,7 +90,8 @@ module.exports = async function handler(req, res) {
     try {
       const config = githubConfig(false);
       const settings = await readSettings(config);
-      return send(res, 200, { photosEnabled: settings.photosEnabled });
+      const { sha, ...shown } = settings;
+      return send(res, 200, shown);
     } catch (error) {
       console.error("Photo settings read failed:", error.message);
       return send(res, 500, { error: "Photo settings are temporarily unavailable." });
@@ -95,15 +117,18 @@ module.exports = async function handler(req, res) {
 
     // The admin page uses this authenticated request to verify the owner key.
     if (body.action === "login") {
-      return send(res, 200, { photosEnabled: current.photosEnabled });
+      const { sha, ...shown } = current;
+      return send(res, 200, shown);
     }
 
-    if (typeof body.enabled !== "boolean") {
+    if (!body.settings && typeof body.enabled !== "boolean") {
       return send(res, 400, { error: "The enabled value must be true or false." });
     }
 
+    const { sha, ...old } = current;
+    const next = clean(body.settings ? { ...old, ...body.settings } : { ...old, photosEnabled: body.enabled });
     const content = Buffer.from(
-      JSON.stringify({ photosEnabled: body.enabled }, null, 2) + "\n",
+      JSON.stringify(next, null, 2) + "\n",
       "utf8"
     ).toString("base64");
 
@@ -112,14 +137,14 @@ module.exports = async function handler(req, res) {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        message: body.enabled ? "Enable website photos" : "Disable website photos",
+        message: "Update website settings",
         content,
         sha: current.sha,
         branch: config.branch
       })
     });
 
-    return send(res, 200, { photosEnabled: body.enabled });
+    return send(res, 200, next);
   } catch (error) {
     console.error("Photo settings update failed:", error.message);
     const status = error.status === 409 || error.status === 422 ? 409 : 500;

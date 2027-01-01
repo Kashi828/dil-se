@@ -221,3 +221,5 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff8c
 .memory-wall img{transition:transform .35s}
 .memory-wall img:hover{transform:scale(1.03)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.no-hearts .heart{display:none}.stage-caption[hidden]{display:none}
