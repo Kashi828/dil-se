@@ -8,9 +8,15 @@ class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         params = parse_qs(urlparse(self.path).query)
         query = params.get('q', [''])[0].strip()[:80]
+        seed = params.get('radio', [''])[0].strip()[:20]
         status, data = 200, []
         try:
-            if query and 'suggest' in params:
+            if seed:
+                for s in YTMusic().get_watch_playlist(videoId=seed, radio=True, limit=25)['tracks']:
+                    if s.get('videoId'):
+                        data.append({'id': s['videoId'], 'title': s.get('title', ''),
+                                     'artist': ', '.join(a['name'] for a in s.get('artists') or [])})
+            elif query and 'suggest' in params:
                 data = YTMusic().get_search_suggestions(query)[:7]
             elif query:
                 for s in YTMusic().search(query, filter='songs', limit=15)[:15]:

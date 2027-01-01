@@ -83,29 +83,10 @@ padding:10px 14px;
 }
 }
 
-/* Keep YouTube player out of the visible page */
-#yt-dock{
-position:fixed!important;
-left:-10000px!important;
-top:0!important;
-width:200px!important;
-height:200px!important;
-overflow:hidden!important;
-opacity:0!important;
-pointer-events:none!important;
-z-index:-1!important;
-}
-
-#yt-player{
-width:200px!important;
-height:200px!important;
-}
-
-#yt-player iframe{
-width:200px!important;
-height:200px!important;
-border:0;
-}
+#yt-dock{width:100%;max-width:640px;margin:28px auto;border-radius:18px;overflow:hidden;background:#000;border:1px solid #ffdce640}
+#yt-dock[hidden]{display:none}
+#yt-dock iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0}
+#yt-dock button{width:100%;border:0;padding:10px;background:#24122c;color:#ffb3c9;font-weight:700}
 
 #suggest{
 position:absolute;
@@ -320,6 +301,18 @@ $('seek').value=d?t/d*100:0;
 },500);
 
 // External playlist playback
+// A searched song is followed by random songs related to it
+async function radio(song){
+  results=[song];play(0);
+  try{
+    const r=await fetch('/api/music?radio='+encodeURIComponent(song.id));
+    if(!r.ok)return;
+    const more=(await r.json()).filter(x=>x.id!==song.id);
+    for(let i=more.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[more[i],more[j]]=[more[j],more[i]]}
+    if(results[0]===song)results=[song,...more];
+  }catch(e){}
+}
+
 window.playOnline=(items,i)=>{
 if(!items?.length)return;
 
@@ -366,7 +359,7 @@ art.alt='';
 art.loading='lazy';
 
 b.append(art,name);
-b.onclick=()=>play(i);
+b.onclick=()=>radio(s);
 
 const plus=document.createElement('button');
 plus.type='button';

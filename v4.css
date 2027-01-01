@@ -29,3 +29,6 @@ body{isolation:isolate;letter-spacing:-.005em}
 input[type=range]{accent-color:var(--pink)}
 @media(max-width:850px){.sidebar{border-radius:22px 22px 0 0!important}.hero-info,.mixer,.stage{border-radius:22px!important}.topbar{padding-inline:2px}}
 @media(prefers-reduced-transparency:reduce){#ambient{display:none}.sidebar,.player,#topsearch,.hero-info,.mixer{background:#24122c!important;backdrop-filter:none}}
+
+/* Two columns now that the mixer is gone */
+@media(min-width:851px){.hero{grid-template-columns:minmax(0,430px) minmax(0,1fr)!important}}
