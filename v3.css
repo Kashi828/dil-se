@@ -96,3 +96,8 @@ body::before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none
   #songs>div:first-child>.track-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 }
 .stage:fullscreen{aspect-ratio:auto!important}
+/* Keep the logo and heart inside the menu */
+.sidebar .brand{display:flex!important;align-items:center;justify-content:center;gap:4px;max-width:100%;box-sizing:border-box;white-space:nowrap;padding:4px 0!important;margin-inline:0!important}
+.sidebar .brand-name{font-size:32px!important;min-width:0}
+.sidebar .brand-heart{font-size:18px!important;flex-shrink:0;margin:0!important;position:static!important}
+@media(max-width:850px){.sidebar .brand{display:none!important}}
