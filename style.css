@@ -227,3 +227,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff8c
 /* Full screen always shows the whole photo; the home frame keeps the chosen face position */
 .stage:fullscreen .slide-image{object-fit:contain!important;object-position:center!important;transform:none!important}
 .stage:fullscreen .stage-shade,.stage:fullscreen .stage-caption{display:none}
+
+/* Photo protection deterrents */
+img,.track-art,.disc,.vinyl-label{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.veiled .slide-image,.veiled .memory-wall img,.veiled .gallery-card img,.veiled .photo-viewer img{filter:blur(28px)}
+@media print{body{display:none}}
