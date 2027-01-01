@@ -3,75 +3,75 @@
   "heading": "A LITTLE WORLD OF YOURS",
   "caption": "Little moments, forever.",
   "note": "Every song here reminds me of you.",
-  "fit": "contain",
+  "fit": "cover",
   "speed": 5,
   "accent": "#ff8cae",
   "hearts": true,
   "intro": true,
   "photos": {
     "WhatsApp Image 2026-12-31 at 14.34.50.jpeg": {
-      "x": 50,
+      "x": 52,
       "y": 25,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.34.59.jpeg": {
-      "x": 51,
-      "y": 31,
+      "x": 55,
+      "y": 27,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.35.28.jpeg": {
-      "x": 51,
-      "y": 21,
+      "x": 47,
+      "y": 3,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.35.52.jpeg": {
-      "x": 61,
-      "y": 23,
+      "x": 59,
+      "y": 14,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.36.07.jpeg": {
-      "x": 38,
-      "y": 35,
+      "x": 19,
+      "y": 31,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.11.jpeg": {
-      "x": 73,
-      "y": 59,
+      "x": 86,
+      "y": 70,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.12.jpeg": {
-      "x": 66,
-      "y": 51,
+      "x": 78,
+      "y": 89,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.14 (1).jpeg": {
-      "x": 44,
-      "y": 60,
+      "x": 48,
+      "y": 94,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.14 (2).jpeg": {
-      "x": 61,
-      "y": 43,
+      "x": 72,
+      "y": 71,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.14 (3).jpeg": {
-      "x": 44,
-      "y": 55,
+      "x": 46,
+      "y": 86,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.14.jpeg": {
-      "x": 57,
-      "y": 32,
+      "x": 47,
+      "y": 45,
       "hide": false,
       "caption": ""
     },
@@ -82,44 +82,44 @@
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.15 (2).jpeg": {
-      "x": 48,
-      "y": 43,
+      "x": 49,
+      "y": 92,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.15.jpeg": {
-      "x": 49,
-      "y": 63,
+      "x": 52,
+      "y": 94,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.16 (1).jpeg": {
-      "x": 51,
-      "y": 56,
+      "x": 35,
+      "y": 94,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.16.jpeg": {
-      "x": 59,
-      "y": 46,
+      "x": 49,
+      "y": 85,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.17 (1).jpeg": {
-      "x": 54,
-      "y": 54,
+      "x": 65,
+      "y": 87,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.17 (2).jpeg": {
-      "x": 52,
-      "y": 46,
+      "x": 42,
+      "y": 93,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.17 (3).jpeg": {
-      "x": 45,
-      "y": 48,
+      "x": 55,
+      "y": 81,
       "hide": false,
       "caption": ""
     },
@@ -148,8 +148,8 @@
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.19 (1).jpeg": {
-      "x": 49,
-      "y": 62,
+      "x": 44,
+      "y": 92,
       "hide": false,
       "caption": ""
     },
@@ -160,19 +160,19 @@
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.19.jpeg": {
-      "x": 40,
-      "y": 31,
+      "x": 41,
+      "y": 15,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.20 (1).jpeg": {
-      "x": 64,
-      "y": 40,
+      "x": 46,
+      "y": 74,
       "hide": false,
       "caption": ""
     },
     "WhatsApp Image 2026-12-31 at 14.46.20.jpeg": {
-      "x": 47,
+      "x": 49,
       "y": 28,
       "hide": false,
       "caption": ""
