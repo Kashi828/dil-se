@@ -200,3 +200,7 @@ body:not(.playing) #eq.equalizer i{transform:scaleY(.10)!important;animation-pla
 @media(max-width:480px){
   .memory-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 }
+
+/* Original handwriting timing; each letter stays hidden until its turn */
+#intro tspan{opacity:0;stroke-dasharray:1100;stroke-dashoffset:1100;animation-name:draw;animation-duration:1.3s;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes draw{0%{opacity:0}2%{opacity:1}70%{fill-opacity:0}100%{opacity:1;stroke-dashoffset:0;fill-opacity:1}}
