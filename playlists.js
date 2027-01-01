@@ -1,0 +1,53 @@
+// Playlists: the uploaded songs folder plus your own YouTube playlists (saved in this browser)
+(()=>{
+const songs=document.getElementById('songs'),bar=songs?.querySelector('.music-toolbar');
+if(!bar)return;
+const make=(tag,text,cls,click)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(click){e.type='button';e.onclick=click}return e};
+let data={};try{data=JSON.parse(localStorage.getItem('dilse-playlists'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('dilse-playlists',JSON.stringify(data))}catch(e){}};
+const view=make('div','','pl');bar.before(view);
+const style=make('style','#songs.pl-closed #list,#songs.pl-closed .music-toolbar,#songs.pl-closed .section-head .search-wrap{display:none!important}.pl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.pl .card{flex:1 1 160px;text-align:left;padding:18px;border-radius:18px;border:1px solid #ffdce633;background:#ffffff0f;color:inherit;font:600 15px inherit}.pl .song{display:flex;gap:8px;width:100%}.pl .song button:first-child{flex:1;text-align:left;min-width:0}');
+document.head.append(style);
+const button=(text,click)=>make('button',text,'filter-btn',click);
+
+function create(){
+  const name=(prompt('Name your playlist')||'').trim().slice(0,40);
+  if(!name||name==='__proto__')return null;
+  if(!Object.hasOwn(data,name))data[name]=[];
+  save();return name;
+}
+function home(){
+  songs.classList.add('pl-closed');
+  view.replaceChildren(
+    make('button','📁 Uploaded songs','card',folder),
+    ...Object.keys(data).map(n=>make('button',`♫ ${n} (${data[n].length})`,'card',()=>show(n))),
+    make('button','＋ New playlist','card',()=>{if(create())home()}));
+}
+function folder(){songs.classList.remove('pl-closed');view.replaceChildren(button('← Playlists',home))}
+function show(name){
+  songs.classList.add('pl-closed');
+  let sure=false;
+  const remove=button('Delete playlist',()=>{
+    if(!sure){sure=true;remove.textContent='Tap again to delete';return}
+    delete data[name];save();home();
+  });
+  const rows=data[name].map((s,i)=>{
+    const row=make('div','','song');
+    row.append(button(`${s.title} · ${s.artist}`,()=>window.playOnline?.(data[name],i)),button('×',()=>{data[name].splice(i,1);save();show(name)}));
+    return row;
+  });
+  view.replaceChildren(button('← Playlists',home),make('b',name),remove,...(rows.length?rows:[make('p','Search a song at the top, then tap ＋ Playlist.')]));
+}
+window.addToPlaylist=(song,row)=>{
+  row.querySelector('.pl')?.remove();
+  const menu=make('div','','pl');
+  const add=name=>{
+    if(!data[name].some(x=>x.id===song.id))data[name].push({id:song.id,title:song.title,artist:song.artist});
+    save();menu.textContent='Added to '+name;
+    if(songs.classList.contains('pl-closed'))home();
+  };
+  menu.append(...Object.keys(data).map(n=>button(n,()=>add(n))),button('＋ New playlist',()=>{const n=create();if(n)add(n)}));
+  row.append(menu);
+};
+home();
+})();
