@@ -38,6 +38,13 @@ function show(name){
   });
   view.replaceChildren(button('← Playlists',home),make('b',name),remove,...(rows.length?rows:[make('p','Search a song at the top, then tap ＋ Playlist.')]));
 }
+window.importDilSePlaylist=(name,items)=>{
+  name=String(name||'').trim().slice(0,40);
+  if(!name||name==='__proto__'||!Array.isArray(items)||!items.length)return false;
+  data[name]=items.map(s=>({id:String(s.id),title:String(s.title||''),artist:String(s.artist||'')}));
+  save();home();return true;
+};
+
 window.addToPlaylist=(song,row)=>{
   row.querySelector('.pl')?.remove();
   const menu=make('div','','pl');
