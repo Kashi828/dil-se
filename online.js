@@ -83,10 +83,32 @@ padding:10px 14px;
 }
 }
 
-#yt-dock{width:100%;max-width:640px;margin:28px auto;border-radius:18px;overflow:hidden;background:#000;border:1px solid #ffdce640}
+/* Keep YouTube's required playback iframe alive, but completely outside the visible page.
+   Do not use display:none or visibility:hidden: the IFrame API may stop working. */
+#yt-dock{
+position:fixed!important;
+left:-10000px!important;
+top:0!important;
+width:200px!important;
+height:200px!important;
+margin:0!important;
+padding:0!important;
+overflow:hidden!important;
+opacity:0!important;
+pointer-events:none!important;
+border:0!important;
+background:transparent!important;
+z-index:-1!important;
+}
 #yt-dock[hidden]{display:none}
-#yt-dock iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0}
-#yt-dock button{width:100%;border:0;padding:10px;background:#24122c;color:#ffb3c9;font-weight:700}
+#yt-dock iframe{
+display:block!important;
+width:200px!important;
+height:200px!important;
+min-height:200px!important;
+border:0!important;
+}
+#yt-dock button{display:none!important}
 
 #suggest{
 position:absolute;
