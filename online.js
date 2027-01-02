@@ -17,10 +17,13 @@ bar.setAttribute('role','search');
 bar.innerHTML='<span aria-hidden="true">⌕</span><input type="search" placeholder="Search any song..." aria-label="Search online songs" enterkeyhint="search"><button type="submit">Search</button>';
 document.querySelector('.main').prepend(bar);
 
-// Hidden YouTube player (bottom player remains visible)
+// YouTube player, shown at the end of the page while an online song is in use
 const dock=document.createElement('div');
 dock.id='yt-dock';
-dock.innerHTML='<div id="yt-player"></div>';
+dock.hidden=true;
+dock.innerHTML='<button type="button">▼ Hide video (pauses)</button><div id="yt-player"></div>';
+// Hiding pauses, because the video must be visible while it plays
+dock.querySelector('button').onclick=()=>{player?.pauseVideo?.();dock.hidden=true};
 
 const main=document.querySelector('.main');
 const foot=main.querySelector('.footer-note');
@@ -83,39 +86,10 @@ padding:10px 14px;
 }
 }
 
-/* Invisible off-screen YouTube engine: keep the IFrame API active, show no overlay. */
-#yt-dock{
-position:fixed!important;
-left:-12000px!important;
-top:-12000px!important;
-width:200px!important;
-height:200px!important;
-min-width:200px!important;
-min-height:200px!important;
-max-width:none!important;
-margin:0!important;
-padding:0!important;
-overflow:hidden!important;
-opacity:0!important;
-visibility:hidden!important;
-pointer-events:none!important;
-border:0!important;
-background:transparent!important;
-z-index:-2147483648!important;
-}
-#yt-dock[hidden]{display:none!important}
-#yt-dock iframe{
-position:absolute!important;
-left:0!important;
-top:0!important;
-display:block!important;
-width:200px!important;
-height:200px!important;
-min-height:200px!important;
-border:0!important;
-pointer-events:none!important;
-}
-#yt-dock button{display:none!important}
+#yt-dock{width:100%;max-width:420px;margin:28px auto;border-radius:18px;overflow:hidden;background:#000;border:1px solid #ffdce640}
+#yt-dock[hidden]{display:none}
+#yt-dock iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0}
+#yt-dock button{width:100%;border:0;padding:10px;background:#24122c;color:#ffb3c9;font-weight:700}
 
 #suggest{
 position:absolute;
@@ -184,6 +158,7 @@ document.body.classList.toggle('playing',on);
 // YouTube playback state
 function changed(e){
 if(!online)return;
+if(e.data===1)dock.hidden=false;
 
 icon(e.data===1);
 
@@ -207,6 +182,7 @@ const song=results[at];
 
 pauseAudio();
 online=true;
+if(dock.hidden){dock.hidden=false;dock.scrollIntoView({behavior:'smooth',block:'center'})}
 
 $('now').textContent=
 $('player-title').textContent=
@@ -248,22 +224,30 @@ status.textContent='That video can’t play here. Try another result.';
 
 // Next / previous / shuffle
 let endless=false;
+const key=x=>x.title.toLowerCase().replace(/[([|-].*$/,'').replace(/[^\p{L}\p{N}]+/gu,'')||x.id;
+async function fresh(url,list){
+  try{
+    const r=await fetch(url);
+    if(!r.ok)return [];
+    const ids=new Set(list.map(x=>x.id)),names=new Set(list.map(key));
+    const more=(await r.json()).filter(x=>!ids.has(x.id)&&!names.has(key(x))&&names.add(key(x)));
+    for(let i=more.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[more[i],more[j]]=[more[j],more[i]]}
+    return more;
+  }catch(e){return []}
+}
 // After the last liked song, continue with random songs related to it
 async function extend(){
   const last=results[at],list=results;
-  try{
-    const r=await fetch('/api/music?radio='+encodeURIComponent(last.id));
-    if(!r.ok)throw Error();
-    const have=new Set(list.map(x=>x.id)),more=(await r.json()).filter(x=>!have.has(x.id));
-    for(let i=more.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[more[i],more[j]]=[more[j],more[i]]}
-    if(results!==list||!online)return;
-    list.push(...more);
-  }catch(e){}
-  if(results===list&&online)play(at+1);
+  let more=await fresh('/api/music?radio='+encodeURIComponent(last.id),list);
+  // If there is no radio, look for other songs by the same singer
+  if(!more.length)more=await fresh('/api/music?q='+encodeURIComponent(last.artist.split(',')[0]||last.title),list);
+  if(results!==list||!online)return;
+  if(!more.length){icon(false);status.textContent='No new song found. Search for another one.';return}
+  list.push(...more);play(at+1);
 }
 function move(d){
 if(!results.length)return;
-if(endless&&d===1&&at===results.length-1&&$('shuf').getAttribute('aria-pressed')!=='true')return extend();
+if(d===1&&(results.length<2||(endless&&at===results.length-1&&$('shuf').getAttribute('aria-pressed')!=='true')))return extend();
 
 const random=
 $('shuf').getAttribute('aria-pressed')==='true'&&
@@ -281,6 +265,7 @@ function stop(){
 if(!online)return;
 
 online=false;
+dock.hidden=true;
 player?.stopVideo?.();
 icon(false);
 }
@@ -347,17 +332,11 @@ $('seek').value=d?t/d*100:0;
 // External playlist playback
 // A searched song is followed by random songs related to it
 async function radio(song){
-  endless=true;results=[song];play(0);
-  try{
-    const r=await fetch('/api/music?radio='+encodeURIComponent(song.id));
-    if(!r.ok)return;
-    const more=(await r.json()).filter(x=>x.id!==song.id);
-    for(let i=more.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[more[i],more[j]]=[more[j],more[i]]}
-    if(results[0]===song)results=[song,...more];
-  }catch(e){}
+  endless=true;const list=results=[song];play(0);
+  const more=await fresh('/api/music?radio='+encodeURIComponent(song.id),list);
+  if(results===list)list.push(...more.filter(x=>!list.some(y=>y.id===x.id)));
 }
 
-window.currentOnline=()=>online?results[at]:null;
 window.playOnline=(items,i,more)=>{
 if(!items?.length)return;
 endless=!!more;
