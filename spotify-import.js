@@ -17,13 +17,13 @@ modal.querySelector('.si-close').addEventListener('click',close);
 modal.addEventListener('click',e=>{if(e.target===modal)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
 function parse(text){
- const rows=text.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean),out=[];
+ const rows=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),out=[];
  for(const raw of rows){
-  if(/^(#|track name|title)\\b/i.test(raw))continue;
+  if(/^(#|track name|title)\b/i.test(raw))continue;
   let title='',artist='';
-  if(raw.includes('\\t')){const c=raw.split('\\t').map(x=>x.trim()).filter(Boolean);if(/^\\d+$/.test(c[0]))c.shift();title=c[0]||'';artist=c[1]||'';}
-  else{const m=raw.match(/^(.+?)\\s+[-–—]\\s+(.+)$/);title=m?m[1]:raw;artist=m?m[2]:'';}
-  title=title.replace(/^\\d+[.)]\\s*/, '').trim();
+  if(raw.includes('\t')){const c=raw.split('\t').map(x=>x.trim()).filter(Boolean);if(/^\d+$/.test(c[0]))c.shift();title=c[0]||'';artist=c[1]||'';}
+  else{const m=raw.match(/^(.+?)\s+[-–—]\s+(.+)$/);title=m?m[1]:raw;artist=m?m[2]:'';}
+  title=title.replace(/^\d+[.)]\s*/, '').trim();
   if(title&&title.toLowerCase()!=='title')out.push({title,artist});
  }
  return out.slice(0,30);
