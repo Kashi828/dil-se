@@ -43,10 +43,11 @@ function show(name){
 }
 window.addToPlaylist=(song,row)=>{
   row.querySelector('.pl')?.remove();
-  const menu=make('div','','pl');
+  const menu=make('div','','pl pl-menu');
   const add=name=>{
     if(!data[name].some(x=>x.id===song.id))data[name].push({id:song.id,title:song.title,artist:song.artist,file:song.file});
-    save();menu.textContent='Added to '+name;
+    save();menu.textContent='Added to '+name+' ✓';
+    setTimeout(()=>menu.remove(),700);
     if(songs.classList.contains('pl-closed'))home();
   };
   menu.append(...Object.keys(data).map(n=>button(n,()=>add(n))),button('＋ New playlist',()=>{const n=create();if(n)add(n)}));
@@ -60,11 +61,24 @@ if(spot){
     if(holder.firstChild){holder.replaceChildren();return}
     let song=window.currentOnline?.();
     if(!song&&a.src&&songs[cur])song={id:'file:'+songs[cur].name,title:songs[cur].name,artist:'Uploaded',file:songs[cur].name};
-    if(!song){holder.replaceChildren(make('p','Play a song first.'));setTimeout(()=>holder.replaceChildren(),2000);return}
-    window.addToPlaylist(song,holder);
+    if(!song){holder.replaceChildren(make('p','Play a song first.'));place();setTimeout(()=>holder.replaceChildren(),2000);return}
+    window.addToPlaylist(song,holder);place();
   });
   plus.setAttribute('aria-label','Save to playlist');plus.title='Save to playlist';
-  spot.append(plus);spot.closest('.player').append(holder);
+  spot.append(plus);document.body.append(holder);
+  // Sit directly above the ＋ button, without leaving the screen
+  function place(){
+    const r=plus.getBoundingClientRect(),w=holder.offsetWidth;
+    holder.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8))+'px';
+    holder.style.bottom=(innerHeight-r.top+10)+'px';
+  }
+  addEventListener('resize',()=>holder.replaceChildren());
 }
+// Tapping anywhere else, or pressing Escape, closes the popup
+const closeMenus=except=>document.querySelectorAll('.pl-menu,.now-menu>p').forEach(m=>{if(!except||!m.contains(except))m.remove()});
+document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('[aria-label="Save to playlist"]'))closeMenus(e.target);
+},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
 home();
 })();
