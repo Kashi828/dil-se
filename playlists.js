@@ -33,7 +33,10 @@ function show(name){
   });
   const rows=data[name].map((s,i)=>{
     const row=make('div','','song');
-    row.append(button(`${s.title} · ${s.artist}`,()=>window.playOnline?.(data[name],i)),button('×',()=>{data[name].splice(i,1);save();show(name)}));
+    row.append(button(`${s.title} · ${s.artist}`,()=>{
+      if(s.file){const k=songs.findIndex(x=>x.name===s.file);if(k>=0)load(k,true);return}
+      const list=data[name].filter(x=>!x.file);window.playOnline?.(list,list.indexOf(s));
+    }),button('×',()=>{data[name].splice(i,1);save();show(name)}));
     return row;
   });
   view.replaceChildren(button('← Playlists',home),make('b',name),remove,...(rows.length?rows:[make('p','Search a song at the top, then tap ＋ Playlist.')]));
@@ -42,12 +45,26 @@ window.addToPlaylist=(song,row)=>{
   row.querySelector('.pl')?.remove();
   const menu=make('div','','pl');
   const add=name=>{
-    if(!data[name].some(x=>x.id===song.id))data[name].push({id:song.id,title:song.title,artist:song.artist});
+    if(!data[name].some(x=>x.id===song.id))data[name].push({id:song.id,title:song.title,artist:song.artist,file:song.file});
     save();menu.textContent='Added to '+name;
     if(songs.classList.contains('pl-closed'))home();
   };
   menu.append(...Object.keys(data).map(n=>button(n,()=>add(n))),button('＋ New playlist',()=>{const n=create();if(n)add(n)}));
   row.append(menu);
 };
+// Save the song that is playing, from the bottom player
+const spot=document.querySelector('.player .player-song');
+if(spot){
+  const holder=make('div','','now-menu');
+  const plus=make('button','＋','v3-btn',()=>{
+    if(holder.firstChild){holder.replaceChildren();return}
+    let song=window.currentOnline?.();
+    if(!song&&a.src&&songs[cur])song={id:'file:'+songs[cur].name,title:songs[cur].name,artist:'Uploaded',file:songs[cur].name};
+    if(!song){holder.replaceChildren(make('p','Play a song first.'));setTimeout(()=>holder.replaceChildren(),2000);return}
+    window.addToPlaylist(song,holder);
+  });
+  plus.setAttribute('aria-label','Save to playlist');plus.title='Save to playlist';
+  spot.append(plus);spot.closest('.player').append(holder);
+}
 home();
 })();

@@ -313,6 +313,7 @@ async function radio(song){
   }catch(e){}
 }
 
+window.currentOnline=()=>online?results[at]:null;
 window.playOnline=(items,i)=>{
 if(!items?.length)return;
 
