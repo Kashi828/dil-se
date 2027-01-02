@@ -25,3 +25,14 @@
 .genres{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .genre{min-height:72px;border-radius:18px;border:1px solid #ffdce633;background:linear-gradient(140deg,#ff7a9c40,#7c3aed26);color:inherit;font:600 15px inherit;cursor:pointer}
 .genre[aria-pressed="true"]{border-color:#ffb3c6;background:linear-gradient(140deg,#ff7a9c99,#be185d80)}
+
+/* Same-size compact tiles for suggestions, recents and genre songs */
+.dc-grid{display:grid;grid-template-columns:repeat(auto-fill,112px);justify-content:start;align-items:start;gap:14px}
+.discover-box .dc-card{display:flex;flex-direction:column;align-self:start;gap:4px;width:112px!important;height:auto!important;min-width:0;margin:0;padding:0!important;text-align:left;background:none!important;border:0!important;box-shadow:none!important;color:inherit;font:inherit;cursor:pointer}
+.discover-box .dc-card img{width:112px;height:112px;object-fit:cover;border-radius:14px;margin-bottom:4px}
+.discover-box .dc-card b,.discover-box .dc-card span{width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;line-height:1.35}
+.discover-box .dc-card span{opacity:.6;font-size:11px}
+.discover-box .dc-card:hover img{filter:brightness(1.15)}
+.genres{grid-template-columns:repeat(auto-fill,112px)!important}
+.genre{width:112px;height:64px;min-height:0!important;padding:4px;font-size:13px!important;border-radius:14px!important}
+@media(max-width:850px){.dc-grid,.genres{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}.discover-box .dc-card,.genre{width:100%!important}.discover-box .dc-card img{width:100%;height:auto;aspect-ratio:1}}

@@ -6,19 +6,32 @@ let recent=[];try{recent=JSON.parse(localStorage.getItem('dilse-recent'))||[]}ca
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 const box=el('div','','discover-box');songs.append(box);
 function row(title){
-  const wrap=el('div'),line=el('div','','song-row');
+  const wrap=el('div'),line=el('div','','dc-grid');
   wrap.append(el('h3',title),line);
   return {wrap,line};
 }
 function fill(line,list){
   line.replaceChildren(...list.map((s,i)=>{
-    const b=el('button','','song-card'),img=el('img');
+    const b=el('button','','dc-card'),img=el('img');
     b.type='button';img.alt='';img.loading='lazy';img.src='https://i.ytimg.com/vi/'+encodeURIComponent(s.id)+'/mqdefault.jpg';
     b.append(img,el('b',s.title),el('span',s.artist));
-    b.onclick=()=>window.playOnline?.(list,i,true);
+    b.onclick=()=>window.playOnline?.(list,i,true,left(s));
     return b;
   }));
 }
+// Where the last song stopped
+let spot={};try{spot=JSON.parse(localStorage.getItem('dilse-spot'))||{}}catch(e){}
+const left=s=>s&&spot.id===s.id&&spot.time>3?spot.time:0;
+const clock=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
+function remember(){
+  const s=window.currentOnline?.(),time=window.onlineTime?.();
+  if(!s||!(time>0))return;
+  spot={id:s.id,time,percent:+document.getElementById('seek').value,length:document.getElementById('d').textContent};
+  try{localStorage.setItem('dilse-spot',JSON.stringify(spot))}catch(e){}
+}
+setInterval(remember,2000);
+addEventListener('pagehide',remember);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)remember()});
 async function get(query){
   try{const r=await fetch('/api/music?'+query);return r.ok?await r.json():[]}catch(e){return []}
 }
@@ -46,6 +59,11 @@ function showRecent(){past.wrap.hidden=!recent.length;if(recent.length)fill(past
 function showPlayer(on){document.body.classList.toggle('nothing-played',!on)}
 showRecent();showPlayer(recent.length>0);
 if(recent.length)document.getElementById('player-title').textContent=recent[0].title+' · '+recent[0].artist;
+if(left(recent[0])){
+  document.getElementById('seek').value=spot.percent;
+  document.getElementById('t').textContent=clock(spot.time);
+  document.getElementById('d').textContent=spot.length;
+}
 get(recent.length?'radio='+encodeURIComponent(recent[0].id):'q='+encodeURIComponent('trending hindi love songs')).then(list=>{
   ideas.wrap.hidden=!list.length;fill(ideas.line,list.slice(0,14));
 });
@@ -64,6 +82,6 @@ setInterval(()=>{
 // Play on a fresh visit resumes the most recent song
 document.addEventListener('click',e=>{
   if(!e.target.closest('#play')||window.currentOnline?.()||audio.src||!recent.length)return;
-  e.stopImmediatePropagation();window.playOnline?.(recent,0,true);
+  e.stopImmediatePropagation();window.playOnline?.(recent,0,true,left(recent[0]));
 },true);
 })();

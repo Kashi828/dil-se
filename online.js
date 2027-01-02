@@ -128,7 +128,9 @@ const input=bar.querySelector('input');
 const status=box.querySelector('[role=status]');
 const list=box.querySelector('ul');
 
-let results=[],at=0,online=false,player,ready;
+let results=[],at=0,online=false,player,ready,startAt=0;
+window.currentOnline=()=>online?results[at]:null;
+window.onlineTime=()=>online?player?.getCurrentTime?.()||0:0;
 
 const pauseAudio=audio.pause.bind(audio);
 
@@ -193,7 +195,7 @@ await api();
 if(!online)return;
 
 if(player){
-player.loadVideoById(results[at].id);
+player.loadVideoById({videoId:results[at].id,startSeconds:startAt});startAt=0;
 }else{
 player=new YT.Player('yt-player',{
 width:200,
@@ -209,7 +211,7 @@ controls:0
 events:{
 onReady:e=>{
 e.target.setVolume($('vol').value*100);
-e.target.loadVideoById(results[at].id);
+e.target.loadVideoById({videoId:results[at].id,startSeconds:startAt});startAt=0;
 },
 
 onStateChange:changed,
@@ -337,7 +339,9 @@ async function radio(song){
   if(results===list)list.push(...more.filter(x=>!list.some(y=>y.id===x.id)));
 }
 
-window.playOnline=(items,i,more)=>{
+window.playOnline=(items,i,more,start)=>{
+startAt=start||0;
+document.body.classList.remove('nothing-played');
 if(!items?.length)return;
 endless=!!more;
 
