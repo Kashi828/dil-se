@@ -10,21 +10,20 @@ setInterval(()=>{
 },1200);
 })();
 
-// Photos switched off: remove the photo box but keep the soft changing backdrop
+// Photos switched off: colour glows only, no photo is loaded into the background
 (async()=>{
 try{
   const settings=await (await fetch('/api/photos',{cache:'no-store'})).json();
   if(settings.photosEnabled!==false)return;
   document.body.classList.add('photos-off');
-  const files=(await (await fetch('files.json',{cache:'no-store'})).json()).photos.filter(n=>!settings.photos?.[n]?.hide);
-  const glow=document.getElementById('ambient');
-  if(!files.length||!glow)return;
-  let i=Math.floor(Math.random()*files.length);
+  const moods=[['#ff5c8a','#7c3aed'],['#f59e7a','#be185d'],['#6366f1','#db2777'],['#14b8a6','#6d28d9'],['#e11d48','#f97316']];
+  const layers=[0,1].map(()=>{const d=document.createElement('div');d.className='mood';d.setAttribute('aria-hidden','true');document.body.append(d);return d});
+  let i=0;
   const next=()=>{
-    const url='photos/'+encodeURIComponent(files[i++%files.length]),img=new Image();
-    img.onload=()=>glow.style.backgroundImage=`url("${url}")`;
-    img.src=url;
+    const [x,y]=moods[i%moods.length],show=layers[i++%2];
+    show.style.background=`radial-gradient(circle at 25% 30%,${x},transparent 55%),radial-gradient(circle at 75% 70%,${y},transparent 55%)`;
+    layers.forEach(l=>l.style.opacity=l===show?'.32':'0');
   };
-  next();setInterval(next,(settings.speed||5)*1000);
+  next();setInterval(next,8000);
 }catch(e){}
 })();

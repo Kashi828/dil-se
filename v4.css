@@ -41,3 +41,6 @@ input[type=range]{accent-color:var(--pink)}
 /* Photos off: no photo box, player takes the full width */
 .photos-off .hero .stage{display:none!important}
 .photos-off .hero{grid-template-columns:minmax(0,900px)!important;justify-content:center}
+.mood{position:fixed;inset:-10%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 4s ease-in-out}
+.photos-off #ambient,.photos-off #mem,.photos-off .sidebar .nav-link[href="#mem"]{display:none!important}
+.photos-off .vinyl-label,.photos-off .track-art,.photos-off .disc{background-image:none!important}
