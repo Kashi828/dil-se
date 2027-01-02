@@ -74,6 +74,39 @@ if(spot){
   }
   addEventListener('resize',()=>holder.replaceChildren());
 }
+// Liked songs: a heart in the bottom player
+const LIKED='♥ Liked songs';
+let queue=null;
+const playing=()=>window.currentOnline?.()||(a.src&&songs[cur]?{id:'file:'+songs[cur].name,title:songs[cur].name,artist:'Uploaded',file:songs[cur].name}:null);
+const heart=make('button','♡','v3-btn',()=>{
+  const s=playing();if(!s)return;
+  const list=data[LIKED]||=[],k=list.findIndex(x=>x.id===s.id);
+  if(k>=0)list.splice(k,1);else list.push({id:s.id,title:s.title,artist:s.artist,file:s.file});
+  save();mark();if(view.querySelector('.card'))home();
+});
+heart.setAttribute('aria-label','Like this song');
+function mark(){
+  const s=playing(),on=!!s&&!!data[LIKED]?.some(x=>x.id===s.id);
+  heart.textContent=on?'♥':'♡';heart.setAttribute('aria-pressed',on);
+}
+spot?.append(heart);setInterval(mark,1000);
+
+// Uploaded liked songs play in order, then random uploaded songs follow
+view.addEventListener('click',e=>{
+  if(!e.target.closest('.song'))return;
+  const title=view.querySelector('b')?.textContent;
+  queue=title===LIKED?(data[LIKED]||[]).filter(x=>x.file).map(x=>x.file):null;
+});
+const usual=a.onended;
+a.onended=e=>{
+  const k=queue?queue.indexOf(songs[cur]?.name):-1;
+  if(k<0||$rep()==='Repeat this song')return usual?.call(a,e);
+  let next=songs.findIndex(x=>x.name===queue[k+1]);
+  if(next<0){queue=null;next=songs.length>1?(cur+1+Math.floor(Math.random()*(songs.length-1)))%songs.length:cur}
+  load(next,true);
+};
+function $rep(){return document.getElementById('rep')?.getAttribute('aria-label')}
+
 // Tapping anywhere else, or pressing Escape, closes the popup
 const closeMenus=except=>document.querySelectorAll('.pl-menu,.now-menu>p').forEach(m=>{if(!except||!m.contains(except))m.remove()});
 document.addEventListener('pointerdown',e=>{

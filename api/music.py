@@ -2,6 +2,7 @@
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 import json
+import random
 from ytmusicapi import YTMusic
 
 class handler(BaseHTTPRequestHandler):
@@ -19,7 +20,9 @@ class handler(BaseHTTPRequestHandler):
             elif query and 'suggest' in params:
                 data = YTMusic().get_search_suggestions(query)[:7]
             elif query:
-                for s in YTMusic().search(query, filter='songs', limit=15)[:15]:
+                found = YTMusic().search(query, filter='songs', limit=50)
+                # Keep the best match first, then a different mix each search
+                for s in found[:1] + random.sample(found[1:], min(14, len(found[1:]))):
                     if s.get('videoId'):
                         data.append({'id': s['videoId'], 'title': s.get('title', ''),
                                      'artist': ', '.join(a['name'] for a in s.get('artists') or [])})
@@ -28,6 +31,6 @@ class handler(BaseHTTPRequestHandler):
             status, data = 502, {'error': 'Search is unavailable right now.'}
         self.send_response(status)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
-        self.send_header('Cache-Control', 's-maxage=3600' if status == 200 else 'no-store')
+        self.send_header('Cache-Control', 'no-store')
         self.end_headers()
         self.wfile.write(json.dumps(data).encode())
