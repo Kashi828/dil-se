@@ -35,7 +35,7 @@ function show(name){
     const row=make('div','','song');
     row.append(button(`${s.title} · ${s.artist}`,()=>{
       if(s.file){const k=songs.findIndex(x=>x.name===s.file);if(k>=0)load(k,true);return}
-      const list=data[name].filter(x=>!x.file);window.playOnline?.(list,list.indexOf(s));
+      const list=data[name].filter(x=>!x.file);window.playOnline?.(list,list.indexOf(s),name===LIKED);
     }),button('×',()=>{data[name].splice(i,1);save();show(name)}));
     return row;
   });

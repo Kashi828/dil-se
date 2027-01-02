@@ -83,32 +83,10 @@ padding:10px 14px;
 }
 }
 
-/* Keep YouTube's required playback iframe alive, but completely outside the visible page.
-   Do not use display:none or visibility:hidden: the IFrame API may stop working. */
-#yt-dock{
-position:fixed!important;
-left:-10000px!important;
-top:0!important;
-width:200px!important;
-height:200px!important;
-margin:0!important;
-padding:0!important;
-overflow:hidden!important;
-opacity:0!important;
-pointer-events:none!important;
-border:0!important;
-background:transparent!important;
-z-index:-1!important;
-}
+#yt-dock{width:100%;max-width:420px;margin:28px auto;border-radius:18px;overflow:hidden;background:#000;border:1px solid #ffdce640}
 #yt-dock[hidden]{display:none}
-#yt-dock iframe{
-display:block!important;
-width:200px!important;
-height:200px!important;
-min-height:200px!important;
-border:0!important;
-}
-#yt-dock button{display:none!important}
+#yt-dock iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0}
+#yt-dock button{width:100%;border:0;padding:10px;background:#24122c;color:#ffb3c9;font-weight:700}
 
 #suggest{
 position:absolute;
@@ -240,8 +218,23 @@ status.textContent='That video can’t play here. Try another result.';
 }
 
 // Next / previous / shuffle
+let endless=false;
+// After the last liked song, continue with random songs related to it
+async function extend(){
+  const last=results[at],list=results;
+  try{
+    const r=await fetch('/api/music?radio='+encodeURIComponent(last.id));
+    if(!r.ok)throw Error();
+    const have=new Set(list.map(x=>x.id)),more=(await r.json()).filter(x=>!have.has(x.id));
+    for(let i=more.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[more[i],more[j]]=[more[j],more[i]]}
+    if(results!==list||!online)return;
+    list.push(...more);
+  }catch(e){}
+  if(results===list&&online)play(at+1);
+}
 function move(d){
 if(!results.length)return;
+if(endless&&d===1&&at===results.length-1&&$('shuf').getAttribute('aria-pressed')!=='true')return extend();
 
 const random=
 $('shuf').getAttribute('aria-pressed')==='true'&&
@@ -325,7 +318,7 @@ $('seek').value=d?t/d*100:0;
 // External playlist playback
 // A searched song is followed by random songs related to it
 async function radio(song){
-  results=[song];play(0);
+  endless=true;results=[song];play(0);
   try{
     const r=await fetch('/api/music?radio='+encodeURIComponent(song.id));
     if(!r.ok)return;
@@ -336,8 +329,9 @@ async function radio(song){
 }
 
 window.currentOnline=()=>online?results[at]:null;
-window.playOnline=(items,i)=>{
+window.playOnline=(items,i,more)=>{
 if(!items?.length)return;
+endless=!!more;
 
 results=[...items];
 play(i);
