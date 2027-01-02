@@ -67,3 +67,6 @@ input[type=range]{accent-color:var(--pink)}
 
 /* Intro shows the name only, no heart */
 #intro .big,#intro tspan.tiny-heart{display:none!important}
+
+/* Soft, photo-like blur for the random colours */
+.mood{filter:blur(60px) saturate(1.15)}
