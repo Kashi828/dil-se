@@ -1,0 +1,11 @@
+/* V5: gentle romantic touches on the existing design */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap');
+:root{--pink:#ff7f9f}
+.section h2{font-family:'Cormorant Garamond',Georgia,serif!important;font-style:italic;color:#ffd0dc}
+.eyebrow{color:#f3cfae!important}
+.hero-info,.stage{border-color:#ffb3c640!important}
+.stage{box-shadow:0 24px 60px #ff5c8a26!important}
+.primary-btn,#topsearch button{background:linear-gradient(120deg,#ff9bb3,#ee5a80)!important}
+.track-row:hover{background:#ff8cae1a!important}
+.heart{opacity:.45}
+.footer-note::after{content:"Made with love ♥";display:block;margin-top:8px;color:#ffb3c6;font:italic 600 20px 'Cormorant Garamond',Georgia,serif}
