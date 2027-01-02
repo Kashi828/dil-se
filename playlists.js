@@ -19,7 +19,7 @@ function create(){
 function home(){
   songs.classList.add('pl-closed');
   view.replaceChildren(
-    make('button','📁 Uploaded songs','card',folder),
+    
     ...Object.keys(data).map(n=>make('button',`♫ ${n} (${data[n].length})`,'card',()=>show(n))),
     make('button','＋ New playlist','card',()=>{if(create())home()}));
 }

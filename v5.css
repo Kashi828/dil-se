@@ -9,3 +9,19 @@
 .track-row:hover{background:#ff8cae1a!important}
 .heart{opacity:.45}
 .footer-note::after{content:"Made with love ♥";display:block;margin-top:8px;color:#ffb3c6;font:italic 600 20px 'Cormorant Garamond',Georgia,serif}
+
+/* Nothing played yet: no bottom bar or empty controls */
+.nothing-played .player{display:none!important}
+.hero-info .primary-btn,.hero-info .soft-btn{display:none!important}
+
+/* Recently played, suggestions and genres */
+.discover-box{min-width:0}
+.discover-box h3{margin:26px 0 12px;font:italic 600 26px 'Cormorant Garamond',Georgia,serif;color:#ffd0dc}
+.song-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.song-card{flex:0 0 150px;display:flex;flex-direction:column;gap:6px;padding:10px;text-align:left;scroll-snap-align:start;border-radius:18px;border:1px solid #ffdce626;background:#ffffff0d;color:inherit;font:inherit;cursor:pointer}
+.song-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.song-card b,.song-card span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+.song-card span{opacity:.65;font-size:12px}
+.genres{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.genre{min-height:72px;border-radius:18px;border:1px solid #ffdce633;background:linear-gradient(140deg,#ff7a9c40,#7c3aed26);color:inherit;font:600 15px inherit;cursor:pointer}
+.genre[aria-pressed="true"]{border-color:#ffb3c6;background:linear-gradient(140deg,#ff7a9c99,#be185d80)}
