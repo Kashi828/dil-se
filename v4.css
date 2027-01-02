@@ -72,22 +72,3 @@ input[type=range]{accent-color:var(--pink)}
 .mood{filter:blur(60px) saturate(1.15)}
 
 .player-song>[aria-label="Like this song"][aria-pressed="true"]{color:#fff}
-
-/* Full player opened from the bottom bar */
-.player .np-close{display:none}
-.player{cursor:pointer}
-body.np-open{overflow:hidden}
-.player.np{cursor:default;position:fixed!important;inset:0!important;width:auto!important;max-width:none!important;height:auto!important;z-index:50!important;border-radius:0!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:60px 22px 30px!important;overflow-y:auto;background:linear-gradient(160deg,#4a1838f7,#180a22fa)!important}
-.player.np .np-close{display:block;position:absolute;top:14px;left:16px;font-size:30px;background:none;border:0;color:#fff}
-.player.np .progress-row{order:2;width:min(520px,100%)}
-.player.np .player-main{display:contents!important}
-.player.np .player-song{order:1;display:flex!important;flex-direction:column;align-items:center;gap:14px;text-align:center;width:min(520px,100%)}
-.player.np #disc{width:min(340px,72vw,42vh)!important;height:min(340px,72vw,42vh)!important;border-radius:26px!important;background-size:cover!important;background-position:50% 25%!important;box-shadow:0 30px 70px #0009}
-.player.np .player-meta b{display:block;max-width:none!important;white-space:normal!important;font-size:20px;line-height:1.35}
-.player.np .player-controls{order:3;display:flex!important;gap:28px!important;transform:scale(1.35);margin:8px 0}
-.player.np .player-extra{order:4;display:flex!important;justify-content:center;flex-wrap:wrap;gap:14px;align-items:center}
-.player.np .v3-more:not(.player-extra .v3-more){display:none!important}
-/* An online song's video stays visible and becomes the artwork */
-body.np-open:has(#yt-dock:not([hidden])) .player.np{justify-content:flex-start;padding-top:calc(max(220px,min(420px,86vw)*.5625) + 110px)!important}
-body.np-open:has(#yt-dock:not([hidden])) .player.np #disc{display:none}
-body.np-open #yt-dock{position:fixed;z-index:51;top:64px;left:50%;transform:translateX(-50%);width:min(420px,86vw);margin:0!important}
