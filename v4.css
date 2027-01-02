@@ -37,3 +37,7 @@ input[type=range]{accent-color:var(--pink)}
 .now-menu{position:absolute;right:12px;bottom:calc(100% + 8px);max-width:min(340px,90vw)}
 .now-menu>*{margin:0;padding:12px;border-radius:18px;border:1px solid #ffdce640;background:#24122cf5;box-shadow:0 16px 40px #000a}
 .player-song>.v3-btn{flex-shrink:0;margin-left:8px}
+
+/* Photos off: no photo box, player takes the full width */
+.photos-off .hero .stage{display:none!important}
+.photos-off .hero{grid-template-columns:minmax(0,900px)!important;justify-content:center}
