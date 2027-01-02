@@ -45,3 +45,7 @@ input[type=range]{accent-color:var(--pink)}
 .photos-off #ambient,.photos-off #mem,.photos-off .sidebar .nav-link[href="#mem"]{display:none!important}
 .photos-off .vinyl-label,.photos-off .track-art,.photos-off .disc{background-image:none!important}
 @media(max-width:850px){.photos-off .sidebar{grid-template-columns:repeat(3,1fr)!important}}
+.mood{inset:-25%;transition:opacity 3s ease-in-out;animation:mood-drift 16s ease-in-out infinite alternate}
+.mood~.mood{animation-duration:21s;animation-direction:alternate-reverse}
+@keyframes mood-drift{0%{transform:translate(-6%,-3%) rotate(-10deg) scale(1)}100%{transform:translate(6%,4%) rotate(14deg) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.mood{animation:none}}
